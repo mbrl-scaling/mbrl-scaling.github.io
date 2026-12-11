@@ -33,7 +33,7 @@ let envPlaying = false;
 let envVisible = false;
 let envAutoplay = !envMotion.matches && !navigator.connection?.saveData;
 let envFollow = true;
-let envWide = false;
+let envOverviewChoice;
 
 const envClamp = value => Math.max(0, Math.min(1, value));
 const envEase = value => {
@@ -81,10 +81,14 @@ function measureEnv() {
   const width = envBoard.offsetWidth;
   const height = envBoard.offsetHeight;
   if (!width || !height) return;
-  const compact = width > envScroll.clientWidth + 1;
+  const viewport = envScroll.clientWidth;
+  const compact = width > viewport + 1;
+  const overview = compact && (envOverviewChoice ?? viewport >= width * .9);
   envOverview.hidden = !compact;
-  envScroll.toggleAttribute("data-env-wide", compact && envWide);
-  const scale = compact && envWide ? envScroll.clientWidth / width : 1;
+  envOverview.textContent = overview ? "Full size" : "Overview";
+  envOverview.setAttribute("aria-pressed", String(overview));
+  envScroll.toggleAttribute("data-env-wide", overview);
+  const scale = overview ? viewport / width : 1;
   envScroll.style.setProperty("--env-scale", scale);
   envScroll.style.height = scale < 1 ? `${Math.ceil(height * scale)}px` : "";
   const board = envBoard.getBoundingClientRect();
@@ -104,7 +108,7 @@ function measureEnv() {
   envInk?.setTransform(dpr, 0, 0, dpr, 0, 0);
   const approval = box(envApproval);
   const arrow = box(envArrow);
-  envLayout = { width, height, compact, approval, gate: { ...arrow, x: approval.x, width: approval.width }, archiveHeight: envArchive.offsetHeight };
+  envLayout = { width, height, compact, overview, approval, gate: { ...arrow, x: approval.x, width: approval.width }, archiveHeight: envArchive.offsetHeight };
   for (const lane of envLanes) {
     lane.boxes = {
       card: box(lane.card), selected: box(lane.selected), spec: box(lane.spec),
@@ -165,7 +169,7 @@ function routeEnv(from, to, color, progress) {
 }
 
 function followEnvBoard() {
-  if (!envLayout.compact || !envFollow || envWide || !envPlaying) return;
+  if (!envLayout.compact || !envFollow || envLayout.overview || !envPlaying) return;
   const viewport = envScroll.clientWidth;
   const { selected, spec, edit } = envLanes[0].boxes;
   const extent = envLayout.width - viewport;
@@ -258,7 +262,7 @@ async function startEnv(manual = false) {
   if (envTime >= envDuration) {
     envTime = 0;
     if (envRecordings.readyState) envRecordings.currentTime = 0;
-    if (!envWide && envFollow) envScroll.scrollLeft = 0;
+    if (!envLayout?.overview && envFollow) envScroll.scrollLeft = 0;
   }
   envPlaying = true;
   if (!envRecordings.ended) envRecordings.play().catch(() => {});
@@ -283,11 +287,9 @@ envPlay.addEventListener("click", () => {
   }
 });
 envOverview.addEventListener("click", () => {
-  envWide = !envWide;
+  envOverviewChoice = !envLayout.overview;
   envFollow = false;
   envScroll.scrollLeft = 0;
-  envOverview.textContent = envWide ? "Full size" : "Overview";
-  envOverview.setAttribute("aria-pressed", String(envWide));
   measureEnv();
   showEnvBoard();
 });

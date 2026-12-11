@@ -124,6 +124,58 @@ new IntersectionObserver(([entry]) => {
   header.toggleAttribute("data-on-hero", entry.isIntersecting);
 }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(heroScreen);
 
+const pageNav = document.querySelector(".page-nav");
+const navToggle = document.querySelector(".nav-toggle");
+const pageSections = [...pageNav.querySelectorAll("a")].map(link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+}));
+let activePageSection;
+let navUpdateFrame = 0;
+
+function updatePageNav() {
+  navUpdateFrame = 0;
+  const readingLine = header.offsetHeight + 44;
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atEnd ? pageSections.at(-1) : pageSections.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine);
+  pageNav.toggleAttribute("data-in-article", Boolean(current));
+  if (current === activePageSection) return;
+  activePageSection?.link.removeAttribute("aria-current");
+  current?.link.setAttribute("aria-current", "location");
+  activePageSection = current;
+}
+
+function schedulePageNavUpdate() {
+  if (!navUpdateFrame) navUpdateFrame = requestAnimationFrame(updatePageNav);
+}
+
+function setPageNavOpen(open) {
+  pageNav.toggleAttribute("data-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+
+navToggle.hidden = false;
+navToggle.addEventListener("click", () => setPageNavOpen(!pageNav.hasAttribute("data-open")));
+pageNav.addEventListener("click", event => {
+  if (event.target.closest("a")) setPageNavOpen(false);
+});
+document.addEventListener("pointerdown", event => {
+  if (pageNav.hasAttribute("data-open") && !pageNav.contains(event.target) && !navToggle.contains(event.target)) {
+    setPageNavOpen(false);
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && pageNav.hasAttribute("data-open")) {
+    setPageNavOpen(false);
+    navToggle.focus();
+  }
+});
+matchMedia("(min-width: 1280px)").addEventListener("change", () => setPageNavOpen(false));
+window.addEventListener("scroll", schedulePageNavUpdate, { passive: true });
+window.addEventListener("resize", schedulePageNavUpdate);
+window.addEventListener("load", schedulePageNavUpdate, { once: true });
+updatePageNav();
+
 reducedMotion.addEventListener("change", syncHeroPlayback);
 navigator.connection?.addEventListener("change", syncHeroPlayback);
 new IntersectionObserver(([entry]) => {
