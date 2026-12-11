@@ -22,7 +22,7 @@
   --seed-cyan: #00c8d2;
   --night: #152033;
   --editorial-font: "Stack Sans Headline", ByteSans, system-ui, sans-serif;
-  --shell: min(1240px, calc(100% - 104px));
+  --shell: min(1200px, calc(100% - 128px));
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-synthesis: none;
   scroll-behavior: smooth;
@@ -399,7 +399,7 @@ dialog img { max-width: 100%; margin-inline: auto; }
 .dialog-head button { font-size: 19px; padding: 0 9px; line-height: 1.5; }
 
 @media (max-width: 1100px) {
-  :root { --shell: calc(100% - 64px); }
+  :root { --shell: calc(100% - 80px); }
 }
 @media (min-width: 831px) {
   @supports (grid-template-rows: subgrid) {
@@ -407,7 +407,7 @@ dialog img { max-width: 100%; margin-inline: auto; }
   }
 }
 @media (max-width: 830px) {
-  :root { --shell: calc(100% - 40px); }
+  :root { --shell: calc(100% - 56px); }
   .overview-title-break { display: none; }
   .header-inner { gap: 18px; }
   .hero h1 { font-size: clamp(33px, 5.25vw, 46px); }
@@ -423,7 +423,7 @@ dialog img { max-width: 100%; margin-inline: auto; }
   .hero-screen { --wall-ratio: calc(180 / 433); --wall-still: url("assets/hero-rollouts-36-mobile.webp?v=3"); }
 }
 @media (max-width: 540px) {
-  :root { --shell: calc(100% - 32px); }
+  :root { --shell: calc(100% - 2 * clamp(16px, 5vw, 20px)); }
   .header-inner { grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding-top: 10px; }
   .header-inner nav { grid-row: 2; grid-column: 1 / -1; gap: 0; justify-content: space-between; }
   .header-inner nav a { padding-block: 9px 11px; font-size: 12px; }
