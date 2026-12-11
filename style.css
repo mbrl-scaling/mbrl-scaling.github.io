@@ -265,8 +265,8 @@ figure, h1, h2, h3, p { margin: 0; }
 .method-preview { position: absolute; z-index: 5; inset: 0; background: #f2f6fb; pointer-events: none; }
 .method-preview img { width: 100%; height: 100%; object-fit: contain; }
 
-.chart-replay, .chart figcaption a { white-space: nowrap; color: var(--accent); font-size: 12px; font-weight: 650; }
-.chart-replay:hover, .chart figcaption a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.chart-replay { white-space: nowrap; color: var(--accent); font-size: 12px; font-weight: 650; }
+.chart-replay:hover { text-decoration: underline; text-underline-offset: 4px; }
 .chart-replay span { margin-left: 5px; }
 
 .policy-board { overflow: hidden; border: 1px solid #cfdae9; border-radius: 18px; background: #fbfdff; }
@@ -365,7 +365,7 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
   gap: clamp(18px, 2.4vw, 34px);
 }
 .chart { display: flex; flex-direction: column; min-width: 0; padding: 17px 20px 12px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
-.chart-heading, .chart figcaption { display: flex; justify-content: space-between; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.chart-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
 .chart-heading h3 { font-family: var(--editorial-font); font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .chart-replay { padding: 4px 0; border: 0; background: transparent; }
 .chart-intro { margin: 10px 0; }

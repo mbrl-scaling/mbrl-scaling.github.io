@@ -9,7 +9,7 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=29">
   <link rel="stylesheet" href="environment.css?v=10">
   <link rel="stylesheet" href="world-model.css?v=4">
   <link rel="stylesheet" href="ppo.css?v=7">
@@ -456,7 +456,7 @@
             <canvas id="scaling-curve" role="img" aria-label="Success rates by training scale. SFT 41.58%, 16 tasks 48.60%, 64 tasks 58.33%, 256 tasks 66.23%, 1,024 tasks 70.70%. Shading shows 95% task-bootstrap confidence intervals for the RL policies." hidden></canvas>
             <img id="scaling-still" src="assets/scaling-curve.png?v=2" alt="Success rises from 41.58% for SFT to 48.60%, 58.33%, 66.23% and 70.70% at 16, 64, 256 and 1,024 RL training tasks." width="1584" height="720" loading="lazy">
             <p class="chart-note">The largest pool targets 16,384 initial scenes. Each scale uses 16 rollouts per training task per round.</p>
-            <figcaption><span><i></i> 95% task-bootstrap confidence interval</span><a href="assets/scaling-curve.gif?v=2" download="scaling-curve.gif">Download GIF <span aria-hidden="true">↓</span></a></figcaption>
+            <figcaption><i aria-hidden="true"></i> 95% task-bootstrap confidence interval</figcaption>
           </figure>
           <figure class="chart">
             <div class="chart-heading">
