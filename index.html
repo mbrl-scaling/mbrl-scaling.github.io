@@ -9,7 +9,7 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <link rel="stylesheet" href="environment.css?v=10">
   <link rel="stylesheet" href="world-model.css?v=4">
   <link rel="stylesheet" href="ppo.css?v=7">
@@ -27,7 +27,7 @@
     <div class="shell header-inner">
       <a class="brand" href="#top"><img src="assets/seed-logo.webp" alt="ByteDance Seed" width="181" height="20"></a>
       <nav aria-label="Project sections">
-        <a href="#method">Method</a><a href="#results">Scaling</a><a href="#demos">Policy videos</a><a href="#agent">Agentic</a>
+        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Scaling</a><a href="#demos">Policy videos</a><a href="#agent">Agentic</a>
       </nav>
     </div>
   </header>
@@ -47,9 +47,33 @@
         <h1 id="title">Scaling Reinforcement Learning in <em>World Models</em> <span>for Generalist Embodied Agents</span></h1>
         <div class="hero-actions">
           <span class="button paper-status">Paper · Upcoming</span>
-          <a class="button primary" href="#method">Explore the research <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#overview">Explore the research <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+    </section>
+
+    <section class="shell section research-overview" id="overview" aria-labelledby="overview-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Research overview</p>
+          <h2 id="overview-heading">Can world-model RL teach robots to solve unseen tasks?</h2>
+        </div>
+        <p>Collecting reinforcement learning (RL) experience on physical robots takes hardware time and repeated scene resets. A world model can predict what happens after each robot action, allowing policies to train through simulated interaction. We ask whether training across more tasks and starting scenes improves generalization on real robots.</p>
+      </div>
+      <ul class="overview-contributions" aria-label="Three contributions">
+        <li>
+          <h3><a href="#world-model">Scalable world-model RL <span aria-hidden="true">→</span></a></h3>
+          <p>An action-conditioned world model generates closed-loop rollouts for a vision-language-action policy. A vision-language reward model scores those rollouts, and PPO updates the policy.</p>
+        </li>
+        <li>
+          <h3><a href="#environment-construction">Agent-built environments <span aria-hidden="true">→</span></a></h3>
+          <p>Multimodal agents turn recorded robot scenes into training tasks, create new starting scenes through image editing, and verify scenes and rollouts before admitting them into the pool.</p>
+        </li>
+        <li>
+          <h3><a href="#results">Real-robot generalization <span aria-hidden="true">→</span></a></h3>
+          <p>Scaling RL to 1,024 training tasks raises success from 41.58% to 70.70% on 228 unseen real-robot tasks. The resulting policy also serves as the controller in a hierarchical agent for multi-step tasks.</p>
+        </li>
+      </ul>
     </section>
 
     <section class="shell section method-section" id="method" aria-labelledby="method-heading">
@@ -57,7 +81,7 @@
       <section class="method-chapter" id="environment-construction" aria-labelledby="env-method-heading">
         <div class="method-chapter-heading">
           <h3 id="env-method-heading">Agent-driven environment construction</h3>
-          <p>From recorded robot demonstrations to a pool of training environments.</p>
+          <p>An agent selects starting scenes from recorded robot video, writes a task instruction and a success rubric, and proposes edits to vary objects, layouts, or backgrounds. The pipeline synthesizes matching wrist views and reviews the scenes and their world-model rollouts before adding them to the training pool.</p>
         </div>
         <figure class="env-story" data-env-story aria-labelledby="env-method-heading">
           <div class="env-scroll method-media-stage" data-env-scroll tabindex="0" aria-label="Environment construction diagram">
@@ -193,7 +217,7 @@
       <section class="method-chapter" id="world-model" aria-labelledby="wm-method-heading">
         <div class="method-chapter-heading">
           <h3 id="wm-method-heading">World model architecture and inference</h3>
-          <p>Fine-tune Omni on three sources of manipulation data, then predict robot observations autoregressively.</p>
+          <p>We fine-tune Omni on first-person human video, handheld-gripper demonstrations (UMI), and real-robot trajectories. At each step, the world model uses recent observations and the policy’s next action chunk to predict the head and wrist views jointly. The policy takes those predictions as its next observation and continues the rollout.</p>
         </div>
         <figure class="wm-motion" data-wm-motion aria-labelledby="wm-method-heading">
           <div class="wm-layout method-media-stage" data-wm-layout>
@@ -283,7 +307,7 @@
       <section class="method-chapter" id="ppo" aria-labelledby="ppo-method-heading">
         <div class="method-chapter-heading">
           <h3 id="ppo-method-heading">Policy training with PPO</h3>
-          <p>PPO trains on world-model rollouts with rubric rewards. The example clips show real-robot trials.</p>
+          <p>Each training round samples tasks and initial scenes from the environment pool. The current policy collects parallel rollouts in the frozen world model. A separate vision-language model scores each rollout against its task rubric, and PPO uses those rewards to update the policy. The clips show real-robot trials of example tasks.</p>
         </div>
         <figure class="ppo-story" data-ppo-story aria-labelledby="ppo-method-heading">
           <div class="ppo-board method-media-stage" data-ppo-board>
@@ -413,6 +437,7 @@
               <h3>Success on unseen real-robot tasks</h3>
               <button type="button" class="chart-replay" aria-label="Replay success rate animation" hidden>Replay <span aria-hidden="true">↻</span></button>
             </div>
+            <p class="chart-intro">All runs start from the same supervised policy. Success on the shared real-robot test set rises at each training scale, reaching 70.70% with 1,024 training tasks.</p>
             <canvas id="scaling-curve" role="img" aria-label="Success rates by training scale. SFT 41.58%, 16 tasks 48.60%, 64 tasks 58.33%, 256 tasks 66.23%, 1,024 tasks 70.70%. Shading shows 95% task-bootstrap confidence intervals for the RL policies." hidden></canvas>
             <img id="scaling-still" src="assets/scaling-curve.png?v=2" alt="Success rises from 41.58% for SFT to 48.60%, 58.33%, 66.23% and 70.70% at 16, 64, 256 and 1,024 RL training tasks." width="1584" height="720" loading="lazy">
             <p class="chart-note">The largest pool targets 16,384 initial scenes. Each scale uses 16 rollouts per training task per round.</p>
@@ -423,6 +448,7 @@
               <h3>Real-robot execution time</h3>
               <button type="button" class="chart-replay" aria-label="Replay execution time animation" hidden>Replay <span aria-hidden="true">↻</span></button>
             </div>
+            <p class="chart-intro">At the same robot control frequency, successful trials take 13.13 seconds on average before RL and 7.81 seconds with the 1,024-task policy.</p>
             <canvas id="execution-time-curve" role="img" aria-label="Mean completion time of successful trials. SFT 13.13 seconds, 16 tasks 9.38 seconds, 64 tasks 8.51 seconds, 256 tasks 7.67 seconds, 1,024 tasks 7.81 seconds." hidden></canvas>
             <table class="chart-values" id="execution-time-still">
               <thead><tr><th scope="col">RL training tasks</th><th scope="col">Mean time</th></tr></thead>
@@ -434,7 +460,7 @@
                 <tr><th scope="row">1,024</th><td>7.81 s</td></tr>
               </tbody>
             </table>
-            <p class="chart-note">The 1,024-task policy cuts mean completion time by 40.5% from SFT.</p>
+            <p class="chart-note">Mean completion time falls by 40.5% at the largest training scale compared with the SFT baseline.</p>
             <figcaption>Pooled across successful trials with a recorded duration.</figcaption>
           </figure>
         </div>
@@ -444,6 +470,7 @@
     <section class="shell section policy-section" id="demos" aria-labelledby="demos-heading">
       <div class="section-heading">
         <div><p class="eyebrow">Real-robot evaluation</p><h2 id="demos-heading">Policy behavior across training scales</h2></div>
+        <p>These head-camera replays compare the supervised baseline (SFT) with policies trained on 64 and 1,024 tasks. Each comparison shows attempts at the same task, with completion markers at the moment the robot succeeds.</p>
       </div>
       <div class="policy-board">
         <div class="policy-board-bar">
@@ -614,7 +641,7 @@
     <section class="shell section" id="agent" aria-labelledby="agent-heading">
       <div class="section-heading">
         <div><p class="eyebrow">Agentic experiment</p><h2 id="agent-heading">Planning and execution on real robots</h2></div>
-        <p>GPT-Astra chooses a manipulation, the RL-trained policy executes it, and the planner uses the returned observations to continue, retry or revise.</p>
+        <p>For multi-step goals, GPT-Astra sends one manipulation instruction at a time to the RL-trained policy. After each attempt, it checks the new camera observations and decides whether to advance, revise the instruction, or recover. The replays show how the plan changes as the robot acts.</p>
       </div>
       <article class="agent-player" data-agent data-phase="observe" aria-label="Real-robot agent trial replays">
         <div class="agent-tasks" role="group" aria-label="Agentic tasks">
