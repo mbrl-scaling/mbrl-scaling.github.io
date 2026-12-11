@@ -115,11 +115,18 @@
     const policy = box(update);
     const launch = box(tracks);
     const lastRollout = box(rows.at(-1).images[0].parentElement);
-    const loopY = box(loop).center.y + 6;
+    const feedbackStart = compact
+      ? { ...policy.right, x: policy.right.x - 2 }
+      : { ...policy.bottom, y: policy.bottom.y - 2 };
+    const feedbackEnd = compact
+      ? { ...lastRollout.right, x: lastRollout.right.x - 2 }
+      : { ...lastRollout.bottom, y: lastRollout.bottom.y - 2 };
     const gutter = bounds.width - 5;
+    // At t = 0.5 the endpoints contribute 1/8 each. Keep the arc above the caption.
+    const loopY = (box(loop).top.y - 5 - (feedbackStart.y + feedbackEnd.y) / 8) * 4 / 3;
     const feedback = compact
-      ? [policy.right, { x: gutter, y: policy.right.y }, { x: gutter, y: lastRollout.right.y }, lastRollout.right]
-      : [policy.bottom, { x: policy.bottom.x, y: loopY }, { x: lastRollout.bottom.x, y: loopY }, lastRollout.bottom];
+      ? [feedbackStart, { x: gutter, y: feedbackStart.y }, { x: gutter, y: feedbackEnd.y }, feedbackEnd]
+      : [feedbackStart, { x: feedbackStart.x, y: loopY }, { x: feedbackEnd.x, y: loopY }, feedbackEnd];
     layout = {
       width: bounds.width, height: bounds.height,
       intoUpdate: curve(signal.bottom, policy.top, true),
