@@ -61,7 +61,7 @@ function writeEnvDraft({ line, ink, text }, progress) {
 
 function makeEnvFlight(frame) {
   const flight = new Image();
-  flight.dataset.src = frame.querySelector("img").getAttribute("src");
+  flight.dataset.src = frame.querySelector("img").dataset.src;
   flight.alt = "";
   flight.decoding = "async";
   flight.hidden = true;
@@ -229,7 +229,7 @@ function updateEnvPlay() {
   const label = envPlaying ? "Pause" : envTime >= envDuration ? "Replay" : "Play";
   envPlay.toggleAttribute("data-playing", envPlaying);
   envPlay.querySelector("span").textContent = label;
-  envPlay.setAttribute("aria-label", `${label} environment construction animation`);
+  envPlay.setAttribute("aria-label", `${label} task construction animation`);
 }
 
 function pauseEnv() {

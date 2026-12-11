@@ -185,35 +185,53 @@ new IntersectionObserver(([entry]) => {
 
 function prepareMethodMedia(figure, stage) {
   const preview = stage.querySelector(".method-preview");
-  const images = [...stage.querySelectorAll("img[src]")].filter(image => !preview.contains(image));
+  const thumbnail = preview.querySelector(".method-preview-thumb img");
+  const detail = preview.querySelector(".method-preview-detail");
+  const detailImage = detail.querySelector("img");
+  const images = [...stage.querySelectorAll("img[data-src]")];
   const reel = stage.querySelector("video[data-poster]");
+  let previewStarted = false;
   let loading;
-  preview.hidden = false;
   figure.setAttribute("data-media-pending", "");
+
+  function loadPreview() {
+    if (previewStarted) return;
+    previewStarted = true;
+    previewNear.disconnect();
+    detailImage.loading = "eager";
+    detailImage.decode().then(() => { detail.hidden = false; }).catch(() => {});
+  }
 
   function prepare() {
     if (loading) return loading;
     near.disconnect();
-    const frames = images.map(image => {
-      image.loading = "eager";
-      return image.decode();
-    });
-    if (reel) {
-      const poster = new Image();
-      poster.src = reel.dataset.poster;
-      frames.push(poster.decode().then(() => { reel.poster = poster.src; }));
-    }
-    loading = Promise.all(frames).then(() => {
+    loadPreview();
+    loading = thumbnail.decode().catch(() => {}).then(async () => {
+      const frames = images.map(image => {
+        image.loading = "eager";
+        image.src = image.dataset.src;
+        return image.decode();
+      });
+      if (reel) {
+        const poster = new Image();
+        poster.src = reel.dataset.poster;
+        frames.push(poster.decode().then(() => { reel.poster = poster.src; }));
+      }
+      await Promise.all(frames);
       preview.hidden = true;
       figure.removeAttribute("data-media-pending");
       return true;
-    }, () => {
+    }).catch(() => {
       loading = undefined;
       return false;
     });
     return loading;
   }
 
+  const previewNear = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) loadPreview();
+  }, { rootMargin: "1200px 0px" });
+  previewNear.observe(stage);
   const near = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) prepare();
   }, { rootMargin: "320px 0px" });

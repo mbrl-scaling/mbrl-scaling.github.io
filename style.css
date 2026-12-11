@@ -264,6 +264,7 @@ figure, h1, h2, h3, p { margin: 0; }
 
 .method-media-stage { position: relative; }
 .method-preview { position: absolute; z-index: 5; inset: 0; background: var(--paper); pointer-events: none; }
+.method-preview picture { position: absolute; inset: 0; background: var(--paper); }
 .method-preview img { width: 100%; height: 100%; object-fit: contain; }
 
 .chart-replay { white-space: nowrap; color: var(--accent); font-size: 12px; font-weight: 650; }
