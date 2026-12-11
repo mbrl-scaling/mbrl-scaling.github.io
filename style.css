@@ -344,7 +344,6 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .policy-hd-close:hover { background: #2b4061; }
 .policy-hd-status { position: absolute; inset: auto 12px 58px; color: #f3f7fe; text-align: center; font-size: 13px; }
 
-.results-section { background: #f0f4f9; border-block: 1px solid var(--line); }
 .results-count { justify-self: end; display: grid; gap: 3px; text-align: right; }
 .results-count strong {
   color: var(--accent);
@@ -364,16 +363,16 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(18px, 2.4vw, 34px);
 }
-.chart { display: flex; flex-direction: column; min-width: 0; padding: 17px 20px 12px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+.chart { display: flex; flex-direction: column; min-width: 0; }
 .chart-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
 .chart-heading h3 { font-family: var(--editorial-font); font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .chart-replay { padding: 4px 0; border: 0; background: transparent; }
 .chart-intro { margin: 10px 0; }
 .chart canvas, .chart img { width: calc(min(100%, 560px) * var(--chart-scale)); margin-inline: auto; }
 .chart canvas { display: block; height: calc(var(--chart-base-height) * var(--chart-scale)); margin-top: 6px; }
-.chart img { height: auto; }
+.chart img { height: auto; mix-blend-mode: multiply; }
 .chart-note { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 5px 0 11px; }
-.chart figcaption { margin-top: auto; border-top: 1px solid var(--line); padding-top: 9px; font-size: 11px; color: var(--muted); }
+.chart figcaption { font-size: 11px; color: var(--muted); }
 .chart figcaption i { display: inline-block; width: 14px; height: 9px; margin-right: 4px; background: #dce9f5; border: 1px solid #c3d6e9; }
 .chart-values { width: 100%; margin-block: 10px 16px; border-collapse: collapse; color: var(--muted); font-size: 13px; }
 .chart-values th, .chart-values td { padding: 6px; border-bottom: 1px solid var(--line); text-align: left; }
@@ -513,7 +512,6 @@ dialog img { max-width: 100%; margin-inline: auto; }
   .section { --section-padding: 44px; }
   .research-overview { padding-bottom: 20px; }
   .results-grid { --chart-scale: .94; --chart-base-height: 239px; }
-  .chart { padding: 10px; }
   .policy-gallery { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   .policy-gallery { row-gap: 16px; }
   .policy-case-heading { padding-bottom: 5px; }

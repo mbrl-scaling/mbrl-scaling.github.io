@@ -7,6 +7,7 @@ const scalingPoints = [
   { label: "1,024", success: 70.70175438596492, seconds: 7.812158808933009, interval: [65.70175438596492, 75.43859649122807], color: "#b099cf" }
 ];
 const scalingMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const scalingBackground = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
 
 function drawScaling(canvas, ctx, chart, progress) {
   const width = canvas.clientWidth;
@@ -21,8 +22,7 @@ function drawScaling(canvas, ctx, chart, progress) {
     canvas.height = pixelsHigh;
   }
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, width, height);
+  ctx.clearRect(0, 0, width, height);
 
   const compact = width < 420;
   const left = compact ? 36 : 51;
@@ -97,7 +97,7 @@ function drawScaling(canvas, ctx, chart, progress) {
   points.filter(point => point.x <= revealedX + .5).forEach((point, index) => {
     ctx.beginPath();
     ctx.arc(point.x, point.y, compact ? 4 : 5, 0, Math.PI * 2);
-    ctx.fillStyle = index === 0 ? "#fff" : point.color;
+    ctx.fillStyle = index === 0 ? scalingBackground : point.color;
     ctx.strokeStyle = point.color;
     ctx.lineWidth = 1.5;
     ctx.fill();
