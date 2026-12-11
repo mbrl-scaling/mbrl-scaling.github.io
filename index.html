@@ -9,7 +9,7 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <link rel="stylesheet" href="environment.css?v=11">
   <link rel="stylesheet" href="world-model.css?v=5">
   <link rel="stylesheet" href="ppo.css?v=8">
@@ -440,10 +440,20 @@
       <div class="shell paper-column section section-divider">
         <div class="section-heading scaling-heading">
           <div><p class="eyebrow">Scaling results</p><h2 id="results-heading">Real-robot success across training scales</h2></div>
-          <div class="results-count">
-            <strong>1,140</strong>
-            <p>Real-robot trials per policy</p>
-            <p>228 tasks across 17 skills · 5 trials per task</p>
+          <div class="scaling-summary">
+            <dl aria-label="Training and test scale">
+              <div>
+                <dt>Train</dt>
+                <dd><strong>1,024</strong> tasks</dd>
+                <dd><strong>16,384</strong> scenes</dd>
+              </div>
+              <div>
+                <dt>Test</dt>
+                <dd><strong>228</strong> tasks</dd>
+                <dd><strong>1,140</strong> trajectories</dd>
+              </div>
+            </dl>
+            <p>17 test skills · 5 trials per task per policy</p>
           </div>
         </div>
         <div class="results-grid">
@@ -476,7 +486,6 @@
               </tbody>
             </table>
             <p class="chart-note">The 1,024-task policy completes successful trials faster than SFT across all 17 skills.</p>
-            <figcaption>Pooled across successful trials with a recorded duration.</figcaption>
           </figure>
         </div>
       </div>
@@ -489,10 +498,6 @@
       </div>
       <p class="editorial-prose">The 1,024-task RL policy outperforms the SFT baseline on 16 of 17 skills. To assess instruction following, we use a VLM to inspect failed real-robot trajectories. The rates of wrong-object, wrong-hand, and wrong-contact-region errors all decrease after RL.</p>
       <div class="policy-board">
-        <div class="policy-board-bar">
-          <p class="policy-matching">Selected head-camera trials on matched tasks</p>
-          <button type="button" class="motion-button" data-policy-all hidden><i aria-hidden="true"></i><span>Play all</span></button>
-        </div>
         <div class="policy-gallery">
           <article class="policy-case" aria-labelledby="compare-handover">
             <header class="policy-case-heading">
@@ -650,6 +655,9 @@
               </div>
             </div>
           </article>
+        </div>
+        <div class="policy-board-bar">
+          <button type="button" class="motion-button" data-policy-all hidden><i aria-hidden="true"></i><span>Play all</span></button>
         </div>
       </div>
     </section>

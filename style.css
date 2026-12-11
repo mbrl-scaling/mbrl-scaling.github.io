@@ -270,8 +270,8 @@ figure, h1, h2, h3, p { margin: 0; }
 .chart-replay:hover { text-decoration: underline; text-underline-offset: 4px; }
 .chart-replay span { margin-left: 5px; }
 
-.policy-board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; min-height: 38px; padding-block: 2px 7px; }
-.policy-matching { color: #4a627e; font-size: 11px; }
+.policy-board-bar { display: flex; justify-content: flex-end; padding-block: 7px 2px; }
+.policy-board-bar:has(> button[hidden]) { display: none; }
 .policy-board-bar .motion-button { min-height: 31px; padding-inline: 10px; font-size: 11px; }
 .policy-gallery {
   display: grid;
@@ -340,18 +340,20 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .policy-hd-close:hover { background: #2b4061; }
 .policy-hd-status { position: absolute; inset: auto 12px 58px; color: #f3f7fe; text-align: center; font-size: 13px; }
 
-.results-count { justify-self: end; display: grid; gap: 3px; text-align: right; }
-.results-count strong {
+.scaling-summary { justify-self: end; display: grid; gap: 8px; }
+.scaling-summary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; }
+.scaling-summary dl > div + div { padding-inline-start: 18px; border-inline-start: 1px solid var(--line); }
+.scaling-summary dt { margin-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.scaling-summary dd { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.scaling-summary strong {
   color: var(--accent);
-  font-family: ByteSans, system-ui, sans-serif;
-  font-size: clamp(46px, 6.4vw, 86px);
+  font-family: var(--editorial-font);
+  font-size: 22px;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  line-height: .93;
-  letter-spacing: -.047em;
+  letter-spacing: -.02em;
 }
-.results-count p { color: var(--muted); font-size: 12px; line-height: 1.35; }
-.results-count strong + p { color: var(--ink); font-size: 14px; font-weight: 650; }
+.scaling-summary p { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .results-grid {
   --chart-scale: .86;
   --chart-base-height: clamp(250px, 24vw, 320px);
@@ -491,8 +493,7 @@ dialog img { max-width: 100%; margin-inline: auto; }
   .scaling-heading { grid-template-columns: 1fr; gap: 10px; }
   .agent-console { grid-template-columns: 1fr; }
   .agent-directive { min-height: 104px; }
-  .results-count { justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 12px; margin-top: 7px; text-align: left; }
-  .results-count strong { grid-row: span 2; align-self: center; }
+  .scaling-summary { justify-self: start; margin-top: 7px; }
 }
 @media (max-aspect-ratio: 4/5) {
   .hero-screen { --wall-ratio: calc(180 / 433); --wall-still: url("assets/hero-rollouts-36-mobile.webp?v=3"); }
