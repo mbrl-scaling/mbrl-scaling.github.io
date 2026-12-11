@@ -57,55 +57,12 @@
     return { x: value("x"), y: value("y") };
   }
 
-  function returnRoute(points) {
-    const segments = [];
-    const distances = [];
-    let total = 0;
-    let start = points[0];
-    const distance = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
-    const toward = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) });
-
-    function add(a, b, c, d) {
-      const chord = distance(a, d);
-      const controlLength = distance(a, b) + distance(b, c) + distance(c, d);
-      segments.push([a, b, c, d]);
-      total += (chord + controlLength) / 2;
-      distances.push(total);
-    }
-
-    for (let index = 1; index < points.length - 1; index++) {
-      const corner = points[index];
-      const before = points[index - 1], after = points[index + 1];
-      const incoming = distance(corner, before), outgoing = distance(corner, after);
-      const radius = Math.min(12, incoming * .4, outgoing * .4);
-      const enter = toward(corner, before, radius / incoming);
-      const leave = toward(corner, after, radius / outgoing);
-      add(start, toward(start, enter, 1 / 3), toward(start, enter, 2 / 3), enter);
-      add(enter, toward(enter, corner, 2 / 3), toward(leave, corner, 2 / 3), leave);
-      start = leave;
-    }
-    const end = points.at(-1);
-    add(start, toward(start, end, 1 / 3), toward(start, end, 2 / 3), end);
-    return { segments, distances, total };
-  }
-
-  function routePosition({ segments, distances, total }, progress) {
-    const distance = total * progress;
-    const index = distances.findIndex(end => end >= distance);
-    const start = distances[index - 1] ?? 0;
-    return position(segments[index], (distance - start) / (distances[index] - start));
-  }
-
   function trace(path, color, signal, arrow = false) {
     if (!ink) return;
-    const segments = path.segments || [path];
-    const start = segments[0][0];
-    const [, , c, d] = segments.at(-1);
+    const [a, b, c, d] = path;
     ink.beginPath();
-    ink.moveTo(start.x, start.y);
-    for (const [, handleIn, handleOut, end] of segments) {
-      ink.bezierCurveTo(handleIn.x, handleIn.y, handleOut.x, handleOut.y, end.x, end.y);
-    }
+    ink.moveTo(a.x, a.y);
+    ink.bezierCurveTo(b.x, b.y, c.x, c.y, d.x, d.y);
     ink.lineWidth = arrow ? 1.5 : 1.1;
     ink.strokeStyle = color;
     ink.globalAlpha = arrow ? .27 + .45 * signal : .31;
@@ -123,8 +80,7 @@
     if (signal > 0 && signal < 1) {
       ink.fillStyle = color;
       for (let index = 3; index >= 0; index--) {
-        const progress = Math.max(0, signal - index * .043);
-        const { x, y } = path.segments ? routePosition(path, progress) : position(path, progress);
+        const { x, y } = position(path, Math.max(0, signal - index * .043));
         ink.globalAlpha = (1 - index / 4) * Math.min(1, Math.sin(Math.PI * signal) * 4);
         ink.beginPath();
         ink.arc(x, y, 2.9 - index * .4, 0, 2 * Math.PI);
@@ -158,21 +114,16 @@
     const signal = box(advantages);
     const policy = box(update);
     const launch = box(tracks);
-    const lastRollout = box(tracks.lastElementChild.querySelector(".ppo-frames"));
-    const lane = box(loop).center.y;
-    const gutter = lastRollout.left.x / 2;
-    const feedback = [policy.bottom, { x: policy.bottom.x, y: lane }];
-    if (compact) {
-      const loopCenter = (policy.bottom.x + gutter) / 2;
-      loop.style.setProperty("--ppo-loop-offset", `${loopCenter - bounds.width / 2}px`);
-      feedback.push({ x: gutter, y: lane }, { x: gutter, y: lastRollout.left.y }, lastRollout.left);
-    } else {
-      feedback.push({ x: lastRollout.bottom.x, y: lane }, lastRollout.bottom);
-    }
+    const lastRollout = box(rows.at(-1).images[0].parentElement);
+    const loopY = box(loop).center.y + 6;
+    const gutter = bounds.width - 5;
+    const feedback = compact
+      ? [policy.right, { x: gutter, y: policy.right.y }, { x: gutter, y: lastRollout.right.y }, lastRollout.right]
+      : [policy.bottom, { x: policy.bottom.x, y: loopY }, { x: lastRollout.bottom.x, y: loopY }, lastRollout.bottom];
     layout = {
       width: bounds.width, height: bounds.height,
       intoUpdate: curve(signal.bottom, policy.top, true),
-      feedback: returnRoute(feedback)
+      feedback
     };
     for (const row of rows) {
       const source = box(row.source);
