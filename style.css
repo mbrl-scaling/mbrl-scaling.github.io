@@ -157,19 +157,20 @@ figure, h1, h2, h3, p { margin: 0; }
 
 .section { padding-block: clamp(55px, 6.2vw, 91px); }
 .section-heading { display: grid; grid-template-columns: 1.8fr 1fr; align-items: end; gap: 23px; margin-bottom: 25px; }
-.section-heading h2 { font-family: var(--editorial-font); font-size: clamp(31px, 3.6vw, 53px); line-height: 1.07; letter-spacing: -.02em; font-weight: 500; margin-top: 9px; text-wrap: balance; }
+.section-heading h2, .method-chapter-heading > h3 { font-family: var(--editorial-font); font-size: 1.75rem; line-height: 1.28; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
+.section-heading h2 { margin-top: 8px; }
 .section-heading > p { max-width: 43ch; color: var(--muted); font-family: var(--editorial-font); font-size: 15px; line-height: 1.65; justify-self: end; padding-bottom: 1px; }
 .section-heading > p, .overview-contributions p, .method-chapter-heading > p, .chart-intro { letter-spacing: .01em; }
 
 .research-overview { padding-bottom: clamp(24px, 3.2vw, 46px); }
-.research-overview .section-heading { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px clamp(24px, 5vw, 72px); margin-bottom: clamp(22px, 3.6vw, 48px); }
+.research-overview .section-heading { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 14px clamp(24px, 5vw, 72px); margin-bottom: clamp(22px, 3.6vw, 48px); }
 .research-overview .section-heading > p { max-width: 55ch; justify-self: start; }
 .overview-contributions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; border-block: 1px solid var(--line); }
 .overview-contributions li { padding: clamp(14px, 2vw, 27px) clamp(14px, 2.1vw, 30px); }
 .overview-contributions li:first-child { padding-inline-start: 0; }
 .overview-contributions li:last-child { padding-inline-end: 0; }
 .overview-contributions li + li { border-inline-start: 1px solid var(--line); }
-.overview-contributions h3 { font-family: var(--editorial-font); font-size: clamp(19px, 2vw, 25px); font-weight: 500; line-height: 1.16; letter-spacing: -.014em; }
+.overview-contributions h3 { font-family: var(--editorial-font); font-size: 1.3rem; font-weight: 500; line-height: 1.28; letter-spacing: -.014em; }
 .overview-contributions h3 span { color: var(--accent); font-size: .7em; white-space: nowrap; }
 .overview-contributions a:hover { color: var(--accent); }
 .overview-contributions p { margin-top: 8px; max-width: 55ch; color: var(--muted); font-family: var(--editorial-font); font-size: 15px; line-height: 1.58; }
@@ -287,14 +288,6 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .method-section { padding-top: clamp(28px, 4.6vw, 66px); }
 .method-chapter + .method-chapter { margin-top: clamp(43px, 6vw, 88px); }
 .method-chapter-heading { margin-bottom: clamp(13px, 2.05vw, 25px); }
-.method-chapter-heading > h3 {
-  font-family: var(--editorial-font);
-  font-size: clamp(24px, 3.2vw, 43px);
-  font-weight: 500;
-  line-height: 1.13;
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
 .method-chapter-heading > p { max-width: 85ch; margin-top: 8px; color: var(--muted); font-family: var(--editorial-font); font-size: clamp(14px, 1.35vw, 16px); line-height: 1.6; }
 .motion-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; color: #244b98; background: var(--white); border: 1px solid #ccdaeb; border-radius: 23px; white-space: nowrap; font-size: 12px; font-weight: 650; }
 .motion-button:hover { background: #e9f1fd; }
