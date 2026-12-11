@@ -116,19 +116,16 @@ figure, h1, h2, h3, p { margin: 0; }
 
 @media (min-width: 1280px) {
   :root {
-    --page-nav-width: 150px;
-    --page-nav-gap: 36px;
-    --paper-width: min(var(--paper-max-width), calc(var(--shell) - var(--page-nav-width) - var(--page-nav-gap)));
-    --paper-layout-edge: calc((100% - var(--paper-width) - var(--page-nav-width) - var(--page-nav-gap)) / 2);
+    --page-nav-width: clamp(136px, 10.5vw, 150px);
+    --page-nav-offset: calc(var(--page-nav-width) + 28px);
+    --paper-width: min(var(--paper-max-width), calc(100% - 2 * (var(--page-nav-offset) + 16px)));
+    --paper-edge: calc((100% - var(--paper-width)) / 2);
   }
-  .paper-column {
-    width: var(--paper-width);
-    margin-inline: calc(var(--paper-layout-edge) + var(--page-nav-width) + var(--page-nav-gap)) auto;
-  }
-  .header-inner { width: calc(var(--paper-width) + var(--page-nav-width) + var(--page-nav-gap)); }
+  .paper-column { width: var(--paper-width); }
+  .header-inner { width: calc(var(--paper-width) + var(--page-nav-offset)); }
   .nav-toggle { display: none; }
   .page-nav {
-    inset: calc(var(--header-height) + 24px) auto auto var(--paper-layout-edge);
+    inset: calc(var(--header-height) + 24px) auto auto calc(var(--paper-edge) - var(--page-nav-offset));
     display: block;
     width: var(--page-nav-width);
     max-height: calc(100dvh - var(--header-height) - 48px);
