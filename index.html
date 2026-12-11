@@ -9,7 +9,7 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
   <link rel="stylesheet" href="environment.css?v=10">
   <link rel="stylesheet" href="world-model.css?v=4">
   <link rel="stylesheet" href="ppo.css?v=7">
@@ -464,7 +464,7 @@
               <h3>Real-robot execution time</h3>
               <button type="button" class="chart-replay" aria-label="Replay execution time animation" hidden>Replay <span aria-hidden="true">↻</span></button>
             </div>
-            <p class="chart-intro editorial-prose">Across the 228-task suite, the mean duration of successful trials falls from 13.13 s before RL to 7.81 s with the 1,024-task policy, a 40.5% reduction at the same control frequency.</p>
+            <p class="chart-intro editorial-prose">At the same control frequency, mean completion time for successful trials falls by 40.5%, from 13.13 s before RL to 7.81 s with the 1,024-task policy.</p>
             <canvas id="execution-time-curve" role="img" aria-label="Mean completion time of successful trials. SFT 13.13 seconds, 16 tasks 9.38 seconds, 64 tasks 8.51 seconds, 256 tasks 7.67 seconds, 1,024 tasks 7.81 seconds." hidden></canvas>
             <table class="chart-values" id="execution-time-still">
               <thead><tr><th scope="col">RL training tasks</th><th scope="col">Mean time</th></tr></thead>
