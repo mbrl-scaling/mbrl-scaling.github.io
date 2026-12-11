@@ -1,12 +1,11 @@
-// Frozen real-robot evaluation on 242 held-out tasks, five trials per policy and task.
+// Paper evaluation on 228 held-out tasks, five trials per policy and task.
 const scalingPoints = [
-  { label: "SFT", success: 38.01652892561984, color: "#8194a9" },
-  { label: "16", success: 45.70247933884298, interval: [40.82644628099173, 50.66115702479339], color: "#4b918b" },
-  { label: "64", success: 53.71900826446281, interval: [48.760330578512395, 58.84297520661157], color: "#557faf" },
-  { label: "256", success: 62.231404958677686, interval: [57.27272727272727, 67.27272727272727], color: "#ce8545" }
+  { label: "SFT", success: 41.578947368421055, seconds: 13.133192389006338, color: "#8194a9" },
+  { label: "16", success: 48.59649122807018, seconds: 9.37797833935017, interval: [43.59649122807018, 53.59649122807018], color: "#4b918b" },
+  { label: "64", success: 58.333333333333336, seconds: 8.512481203007523, interval: [53.421052631578945, 63.072368421052644], color: "#557faf" },
+  { label: "256", success: 66.2280701754386, seconds: 7.670860927152321, interval: [61.40350877192982, 70.78947368421052], color: "#c1844d" },
+  { label: "1,024", success: 70.70175438596492, seconds: 7.812158808933009, interval: [65.70175438596492, 75.43859649122807], color: "#b099cf" }
 ];
-// Arithmetic means of recorded durations among the 460, 553, 650, and 753 successful trials.
-const executionMeans = [12.779565217391305, 9.324773960216998, 8.441230769230769, 7.5406374501992035];
 const scalingMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function drawScaling(canvas, ctx, chart, progress) {
@@ -35,10 +34,10 @@ function drawScaling(canvas, ctx, chart, progress) {
   const plotY = value => bottom - (value - chart.min) * (bottom - top) / (chart.max - chart.min);
   const points = chart.points.map((point, index) => ({
     ...point,
-    x: plotX(index === 0 ? .095 : .34 + (index - 1) * .275),
+    x: plotX(.07 + .86 * index / (chart.points.length - 1)),
     y: plotY(point.value)
   }));
-  const dividingX = plotX(.2175);
+  const dividingX = (points[0].x + points[1].x) / 2;
   const last = points.at(-1);
   const revealedX = points[0].x + (last.x - points[0].x) * progress;
 
@@ -165,7 +164,7 @@ mountScalingChart("scaling-curve", "scaling-still", {
 });
 
 mountScalingChart("execution-time-curve", "execution-time-still", {
-  points: scalingPoints.map(({ label, color }, index) => ({ label, color, value: executionMeans[index] })),
+  points: scalingPoints.map(({ label, color, seconds }) => ({ label, color, value: seconds })),
   axisLabel: "Mean time (s)",
   min: 0, max: 16, tick: 4,
   tickLabel: String,

@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11131a">
-  <meta name="description" content="Train robot policies in a video world model and evaluate them on 242 unseen real-robot tasks. Explore the rollouts, animated methods, and scaling results.">
+  <meta name="description" content="Train robot policies in a video world model and evaluate them on 228 unseen real-robot tasks. Explore the rollouts, animated methods, and scaling results.">
   <meta property="og:title" content="Scaling Reinforcement Learning in World Models for Generalist Embodied Agents">
-  <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 242 unseen real-robot tasks.">
+  <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="stylesheet" href="environment.css?v=10">
   <link rel="stylesheet" href="world-model.css?v=4">
-  <link rel="stylesheet" href="ppo.css?v=5">
+  <link rel="stylesheet" href="ppo.css?v=6">
   <script src="app.js?v=10" defer></script>
-  <script src="scaling.js?v=2" defer></script>
+  <script src="scaling.js?v=3" defer></script>
   <script src="environment.js?v=9" defer></script>
   <script src="world-model.js?v=2" defer></script>
-  <script src="ppo.js?v=2" defer></script>
+  <script src="ppo.js?v=3" defer></script>
   <script src="agent.js?v=3" defer></script>
   <title>Scaling Reinforcement Learning in World Models | Project Page</title>
 </head>
@@ -283,7 +283,7 @@
       <section class="method-chapter" id="ppo" aria-labelledby="ppo-method-heading">
         <div class="method-chapter-heading">
           <h3 id="ppo-method-heading">Policy training with PPO</h3>
-          <p>PPO trains on world-model rollouts with rubric rewards. The example clips come from the 242-task real-robot evaluation.</p>
+          <p>PPO trains on world-model rollouts with rubric rewards. The example clips show real-robot trials.</p>
         </div>
         <figure class="ppo-story" data-ppo-story aria-labelledby="ppo-method-heading">
           <div class="ppo-board method-media-stage" data-ppo-board>
@@ -385,8 +385,8 @@
             <div class="ppo-loop" data-ppo-loop>Updated policy for the next round</div>
             <div class="ppo-flight-layer" data-ppo-flights aria-hidden="true"></div>
             <picture class="method-preview" aria-hidden="true" hidden>
-              <source media="(max-width: 820px)" srcset="assets/ppo-still-mobile.webp">
-              <img src="assets/ppo-still.webp" loading="lazy" decoding="async" alt="">
+              <source media="(max-width: 820px)" srcset="assets/ppo-still-mobile.webp?v=2">
+              <img src="assets/ppo-still.webp?v=2" loading="lazy" decoding="async" alt="">
             </picture>
           </div>
           <div class="method-controls">
@@ -402,9 +402,9 @@
         <div class="section-heading">
           <div><p class="eyebrow">Scaling results</p><h2 id="results-heading">Real-robot success across training scales</h2></div>
           <div class="results-count">
-            <strong>1,210</strong>
+            <strong>1,140</strong>
             <p>Real-robot trials per policy</p>
-            <p>242 tasks across 17 skills · 5 trials per task</p>
+            <p>228 tasks across 17 skills · 5 trials per task</p>
           </div>
         </div>
         <div class="results-grid">
@@ -413,27 +413,29 @@
               <h3>Success on unseen real-robot tasks</h3>
               <button type="button" class="chart-replay" aria-label="Replay success rate animation" hidden>Replay <span aria-hidden="true">↻</span></button>
             </div>
-            <canvas id="scaling-curve" role="img" aria-label="Success rates: pre-RL SFT 38.02%; 16 RL training tasks 45.70%; 64 tasks 53.72%; 256 tasks 62.23%. Shading shows the 95% bootstrap confidence interval for each RL point." hidden></canvas>
-            <img id="scaling-still" src="assets/scaling-curve.png" alt="Success rates rise from 38.02% for SFT to 45.70%, 53.72%, and 62.23% at 16, 64, and 256 RL training tasks." width="1584" height="720" loading="lazy">
-            <p class="chart-note">Training task count and rollout budget scale together. The 16-, 64-, and 256-task pools use 256, 1,024, and 4,096 rollouts per training round, respectively.</p>
-            <figcaption><span><i></i> 95% bootstrap confidence interval</span><a href="assets/scaling-curve.gif" download>Download GIF <span aria-hidden="true">↓</span></a></figcaption>
+            <canvas id="scaling-curve" role="img" aria-label="Success rates by training scale. SFT 41.58%, 16 tasks 48.60%, 64 tasks 58.33%, 256 tasks 66.23%, 1,024 tasks 70.70%. Shading shows 95% task-bootstrap confidence intervals for the RL policies." hidden></canvas>
+            <img id="scaling-still" src="assets/scaling-curve.png?v=2" alt="Success rises from 41.58% for SFT to 48.60%, 58.33%, 66.23% and 70.70% at 16, 64, 256 and 1,024 RL training tasks." width="1584" height="720" loading="lazy">
+            <p class="chart-note">The largest pool targets 16,384 initial scenes. Each scale uses 16 rollouts per training task per round.</p>
+            <figcaption><span><i></i> 95% task-bootstrap confidence interval</span><a href="assets/scaling-curve.gif?v=2" download="scaling-curve.gif">Download GIF <span aria-hidden="true">↓</span></a></figcaption>
           </figure>
           <figure class="chart">
             <div class="chart-heading">
               <h3>Real-robot execution time</h3>
               <button type="button" class="chart-replay" aria-label="Replay execution time animation" hidden>Replay <span aria-hidden="true">↻</span></button>
             </div>
-            <canvas id="execution-time-curve" role="img" aria-label="Mean duration of successful trials: pre-RL SFT 12.78 seconds; 16 RL training tasks 9.32 seconds; 64 tasks 8.44 seconds; 256 tasks 7.54 seconds." hidden></canvas>
+            <canvas id="execution-time-curve" role="img" aria-label="Mean completion time of successful trials. SFT 13.13 seconds, 16 tasks 9.38 seconds, 64 tasks 8.51 seconds, 256 tasks 7.67 seconds, 1,024 tasks 7.81 seconds." hidden></canvas>
             <table class="chart-values" id="execution-time-still">
               <thead><tr><th scope="col">RL training tasks</th><th scope="col">Mean time</th></tr></thead>
               <tbody>
-                <tr><th scope="row">SFT</th><td>12.78 s</td></tr>
-                <tr><th scope="row">16</th><td>9.32 s</td></tr>
-                <tr><th scope="row">64</th><td>8.44 s</td></tr>
-                <tr><th scope="row">256</th><td>7.54 s</td></tr>
+                <tr><th scope="row">SFT</th><td>13.13 s</td></tr>
+                <tr><th scope="row">16</th><td>9.38 s</td></tr>
+                <tr><th scope="row">64</th><td>8.51 s</td></tr>
+                <tr><th scope="row">256</th><td>7.67 s</td></tr>
+                <tr><th scope="row">1,024</th><td>7.81 s</td></tr>
               </tbody>
             </table>
-            <figcaption>Mean recorded duration of successful trials at each training scale.</figcaption>
+            <p class="chart-note">The 1,024-task policy cuts mean completion time by 40.5% from SFT.</p>
+            <figcaption>Pooled across successful trials with a recorded duration.</figcaption>
           </figure>
         </div>
       </div>
@@ -441,287 +443,165 @@
 
     <section class="shell section policy-section" id="demos" aria-labelledby="demos-heading">
       <div class="section-heading">
-        <div><p class="eyebrow">Real-robot evaluation</p><h2 id="demos-heading">Before and after world-model RL</h2></div>
+        <div><p class="eyebrow">Real-robot evaluation</p><h2 id="demos-heading">Policy behavior across training scales</h2></div>
       </div>
       <div class="policy-board">
         <div class="policy-board-bar">
-          <div class="policy-legend">
-            <span>Pre-RL <strong>SFT</strong></span><span>Post-RL <strong>256-task policy</strong></span>
-          </div>
+          <p class="policy-matching">Selected head-camera trials on matched tasks</p>
           <button type="button" class="motion-button" data-policy-all hidden><i aria-hidden="true"></i><span>Play all</span></button>
         </div>
         <div class="policy-gallery">
-          <article class="policy-case" aria-labelledby="compare-block-stack">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Stack</p>
-              <h3 id="compare-block-stack">Stack the green block</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-block-stack.mp4" data-poster="assets/policy-compare-block-stack.webp" aria-label="Stack the green block. Pre-RL on the left, post-RL on the right." aria-description="Grasp the block and stack it on the die with the left hand, then release it.">
-                  <source src="assets/policy-compare-block-stack-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-bottle-placement">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Place</p>
-              <h3 id="compare-bottle-placement">Place the narrow-spout bottle</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-bottle-placement.mp4?v=2" data-poster="assets/policy-compare-bottle-placement.webp?v=2" aria-label="Place the narrow-spout bottle. Pre-RL on the left, post-RL on the right." aria-description="Select the narrow-spout bottle among distractors and place it on the blue plate.">
-                  <source src="assets/policy-compare-bottle-placement-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-pencil-case-drag">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Pull</p>
-              <h3 id="compare-pencil-case-drag">Drag the pencil case</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-pencil-case-drag.mp4" data-poster="assets/policy-compare-pencil-case-drag.webp" aria-label="Drag the pencil case. Pre-RL on the left, post-RL on the right." aria-description="Grasp and drag the pencil case to the front-left of the round coaster with the right hand.">
-                  <source src="assets/policy-compare-pencil-case-drag-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-board-wipe">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Wipe</p>
-              <h3 id="compare-board-wipe">Wipe the wooden board</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-board-wipe.mp4" data-poster="assets/policy-compare-board-wipe.webp" aria-label="Wipe the wooden board. Pre-RL on the left, post-RL on the right." aria-description="Grasp the striped towel and wipe both stains from the wooden board with the right hand.">
-                  <source src="assets/policy-compare-board-wipe-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-basin-flip">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Flip</p>
-              <h3 id="compare-basin-flip">Flip the basin onto the mat</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-basin-flip.mp4" data-poster="assets/policy-compare-basin-flip.webp" aria-label="Flip the basin onto the mat. Pre-RL on the left, post-RL on the right." aria-description="Grasp the basin, turn it upside down, and place it on the gray mat.">
-                  <source src="assets/policy-compare-basin-flip-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-spoon-insertion">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Insert</p>
-              <h3 id="compare-spoon-insertion">Insert the spoon into the holder</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-spoon-insertion.mp4?v=2" data-poster="assets/policy-compare-spoon-insertion.webp?v=2" aria-label="Insert the spoon into the holder. Pre-RL on the left, post-RL on the right." aria-description="Grasp the wooden-handled spoon and insert it into the mesh pen holder with the right hand.">
-                  <source src="assets/policy-compare-spoon-insertion-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-fork-rotation">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Rotate</p>
-              <h3 id="compare-fork-rotation">Rotate the fork</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-fork-rotation.mp4" data-poster="assets/policy-compare-fork-rotation.webp" aria-label="Rotate the fork. Pre-RL on the left, post-RL on the right." aria-description="Grasp the fork and rotate it parallel to the long table edge, tines toward the banana, with the right hand.">
-                  <source src="assets/policy-compare-fork-rotation-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-cup-upright">
-            <header class="policy-case-heading">
-              <p class="policy-skill">Straighten</p>
-              <h3 id="compare-cup-upright">Stand the blue cup upright</h3>
-            </header>
-            <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
-              <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-cup-upright.mp4" data-poster="assets/policy-compare-cup-upright.webp" aria-label="Stand the blue cup upright. Pre-RL on the left, post-RL on the right." aria-description="Grasp and upright the fallen handled cup with the right hand.">
-                  <source src="assets/policy-compare-cup-upright-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="policy-transport" data-policy-transport hidden>
-                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
-                <output aria-live="off">0:00</output>
-                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
-              </div>
-            </div>
-          </article>
-          <article class="policy-case" aria-labelledby="compare-vase-handover">
+          <article class="policy-case" aria-labelledby="compare-handover">
             <header class="policy-case-heading">
               <p class="policy-skill">Handover</p>
-              <h3 id="compare-vase-handover">Pass the vase from left to right</h3>
+              <h3 id="compare-handover">Hand over the cotton spool</h3>
             </header>
             <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
+              <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
               <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-vase-handover.mp4?v=2" data-poster="assets/policy-compare-vase-handover.webp?v=2" aria-label="Pass the vase from left to right. Pre-RL on the left, post-RL on the right." aria-description="Grasp the vase and pass it from left to right.">
-                  <source src="assets/policy-compare-vase-handover-preview.mp4" type="video/mp4">
+                <video controls controlslist="nodownload" muted loop playsinline preload="none" width="960" height="180"
+                  aria-label="Handover: head-camera comparison of SFT, 64-task RL, and 1,024-task RL" data-poster="assets/policy-scale-handover-poster.webp" data-full-source="assets/policy-scale-handover.mp4">
+                  <source src="assets/policy-scale-handover-preview.mp4" type="video/mp4">
                 </video>
+              </div>
+              <div class="policy-outcomes" role="group" aria-label="Selected trial outcomes for SFT, 64-task RL, and 1,024-task RL, in that order">
+                <span>Spool back on table</span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>12.8 s</strong></span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>10.8 s</strong></span>
               </div>
               <div class="policy-transport" data-policy-transport hidden>
                 <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
+                <input type="range" min="0" max="0" step="0.01" value="0" aria-label="Playback position" disabled>
                 <output aria-live="off">0:00</output>
                 <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
               </div>
             </div>
           </article>
-          <article class="policy-case" aria-labelledby="compare-soap-push">
+          <article class="policy-case" aria-labelledby="compare-place">
             <header class="policy-case-heading">
-              <p class="policy-skill">Push</p>
-              <h3 id="compare-soap-push">Push the soap past the plate</h3>
+              <p class="policy-skill">Place</p>
+              <h3 id="compare-place">Place the white power strip</h3>
             </header>
             <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
+              <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
               <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-soap-push.mp4" data-poster="assets/policy-compare-soap-push.webp" aria-label="Push the soap past the plate. Pre-RL on the left, post-RL on the right." aria-description="Push the soap by its near long side to the right of the round plate with the left hand.">
-                  <source src="assets/policy-compare-soap-push-preview.mp4" type="video/mp4">
+                <video controls controlslist="nodownload" muted loop playsinline preload="none" width="960" height="180"
+                  aria-label="Place: head-camera comparison of SFT, 64-task RL, and 1,024-task RL" data-poster="assets/policy-scale-place-poster.webp" data-full-source="assets/policy-scale-place.mp4">
+                  <source src="assets/policy-scale-place-preview.mp4" type="video/mp4">
                 </video>
+              </div>
+              <div class="policy-outcomes" role="group" aria-label="Selected trial outcomes for SFT, 64-task RL, and 1,024-task RL, in that order">
+                <span>Misses the tray</span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>10.7 s</strong></span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>8.3 s</strong></span>
               </div>
               <div class="policy-transport" data-policy-transport hidden>
                 <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
+                <input type="range" min="0" max="0" step="0.01" value="0" aria-label="Playback position" disabled>
                 <output aria-live="off">0:00</output>
                 <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
               </div>
             </div>
           </article>
-          <article class="policy-case" aria-labelledby="compare-cup-topple">
+          <article class="policy-case" aria-labelledby="compare-stack">
             <header class="policy-case-heading">
-              <p class="policy-skill">Topple</p>
-              <h3 id="compare-cup-topple">Topple the amber cup</h3>
+              <p class="policy-skill">Stack</p>
+              <h3 id="compare-stack">Stack the yellow block</h3>
             </header>
             <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
+              <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
               <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-cup-topple.mp4?v=2" data-poster="assets/policy-compare-cup-topple.webp?v=2" aria-label="Topple the amber cup. Pre-RL on the left, post-RL on the right." aria-description="Topple the upright transparent amber cup using either hand.">
-                  <source src="assets/policy-compare-cup-topple-preview.mp4" type="video/mp4">
+                <video controls controlslist="nodownload" muted loop playsinline preload="none" width="960" height="180"
+                  aria-label="Stack: head-camera comparison of SFT, 64-task RL, and 1,024-task RL" data-poster="assets/policy-scale-stack-poster.webp" data-full-source="assets/policy-scale-stack.mp4">
+                  <source src="assets/policy-scale-stack-preview.mp4" type="video/mp4">
                 </video>
+              </div>
+              <div class="policy-outcomes" role="group" aria-label="Selected trial outcomes for SFT, 64-task RL, and 1,024-task RL, in that order">
+                <span>Drops the block</span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>9.3 s</strong></span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>7.5 s</strong></span>
               </div>
               <div class="policy-transport" data-policy-transport hidden>
                 <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
+                <input type="range" min="0" max="0" step="0.01" value="0" aria-label="Playback position" disabled>
                 <output aria-live="off">0:00</output>
                 <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
               </div>
             </div>
           </article>
-          <article class="policy-case" aria-labelledby="compare-towel-fold">
+          <article class="policy-case" aria-labelledby="compare-pull">
             <header class="policy-case-heading">
-              <p class="policy-skill">Fold</p>
-              <h3 id="compare-towel-fold">Fold the blue towel</h3>
+              <p class="policy-skill">Pull</p>
+              <h3 id="compare-pull">Pull the pencil case</h3>
             </header>
             <div class="policy-player">
-              <div class="policy-labels" aria-hidden="true">
-                <span>Pre-RL</span>
-                <span>Post-RL</span>
-              </div>
+              <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
               <div class="policy-screen">
-                <video controls controlslist="nodownload" playsinline muted preload="none" width="960" height="270" data-full-source="assets/policy-compare-towel-fold.mp4" data-poster="assets/policy-compare-towel-fold.webp" aria-label="Fold the blue towel. Pre-RL on the left, post-RL on the right." aria-description="Grasp the near towel corners and fold the towel away from the robot using both hands.">
-                  <source src="assets/policy-compare-towel-fold-preview.mp4" type="video/mp4">
+                <video controls controlslist="nodownload" muted loop playsinline preload="none" width="960" height="180"
+                  aria-label="Pull: head-camera comparison of SFT, 64-task RL, and 1,024-task RL" data-poster="assets/policy-scale-pull-poster.webp" data-full-source="assets/policy-scale-pull.mp4">
+                  <source src="assets/policy-scale-pull-preview.mp4" type="video/mp4">
                 </video>
+              </div>
+              <div class="policy-outcomes" role="group" aria-label="Selected trial outcomes for SFT, 64-task RL, and 1,024-task RL, in that order">
+                <span>Drag incomplete</span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>9.1 s</strong></span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>5.1 s</strong></span>
               </div>
               <div class="policy-transport" data-policy-transport hidden>
                 <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
-                <input type="range" min="0" max="0" value="0" step="0.01" aria-label="Comparison playback position" disabled>
+                <input type="range" min="0" max="0" step="0.01" value="0" aria-label="Playback position" disabled>
+                <output aria-live="off">0:00</output>
+                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="policy-case" aria-labelledby="compare-rotate">
+            <header class="policy-case-heading">
+              <p class="policy-skill">Rotate</p>
+              <h3 id="compare-rotate">Turn the bottle label forward</h3>
+            </header>
+            <div class="policy-player">
+              <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
+              <div class="policy-screen">
+                <video controls controlslist="nodownload" muted loop playsinline preload="none" width="960" height="180"
+                  aria-label="Rotate: head-camera comparison of SFT, 64-task RL, and 1,024-task RL" data-poster="assets/policy-scale-rotate-poster.webp" data-full-source="assets/policy-scale-rotate.mp4">
+                  <source src="assets/policy-scale-rotate-preview.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="policy-outcomes" role="group" aria-label="Selected trial outcomes for SFT, 64-task RL, and 1,024-task RL, in that order">
+                <span>Label stays off-axis</span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>7.7 s</strong></span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>6.0 s</strong></span>
+              </div>
+              <div class="policy-transport" data-policy-transport hidden>
+                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
+                <input type="range" min="0" max="0" step="0.01" value="0" aria-label="Playback position" disabled>
+                <output aria-live="off">0:00</output>
+                <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="policy-case" aria-labelledby="compare-wipe">
+            <header class="policy-case-heading">
+              <p class="policy-skill">Wipe</p>
+              <h3 id="compare-wipe">Wipe the plate with a sponge</h3>
+            </header>
+            <div class="policy-player">
+              <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
+              <div class="policy-screen">
+                <video controls controlslist="nodownload" muted loop playsinline preload="none" width="960" height="180"
+                  aria-label="Wipe: head-camera comparison of SFT, 64-task RL, and 1,024-task RL" data-poster="assets/policy-scale-wipe-poster.webp" data-full-source="assets/policy-scale-wipe.mp4">
+                  <source src="assets/policy-scale-wipe-preview.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="policy-outcomes" role="group" aria-label="Selected trial outcomes for SFT, 64-task RL, and 1,024-task RL, in that order">
+                <span>Leaves the mark</span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>22.8 s</strong></span>
+                <span data-completed><span aria-hidden="true">✓</span><span class="sr-only">Completed in </span> <strong>11.1 s</strong></span>
+              </div>
+              <div class="policy-transport" data-policy-transport hidden>
+                <button class="policy-play" type="button" aria-label="Play comparison"><span aria-hidden="true"></span></button>
+                <input type="range" min="0" max="0" step="0.01" value="0" aria-label="Playback position" disabled>
                 <output aria-live="off">0:00</output>
                 <button class="policy-fullscreen" type="button" aria-label="View comparison full screen" hidden><span aria-hidden="true">⛶</span></button>
               </div>
