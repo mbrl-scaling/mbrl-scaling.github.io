@@ -9,7 +9,7 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
   <link rel="stylesheet" href="environment.css?v=10">
   <link rel="stylesheet" href="world-model.css?v=4">
   <link rel="stylesheet" href="ppo.css?v=7">
@@ -55,11 +55,11 @@
     <section class="shell section research-overview" id="overview" aria-labelledby="overview-heading">
       <div class="section-heading">
         <p class="eyebrow">Research overview</p>
-        <h2 id="overview-heading">Does scaling task and scene diversity during <span>world-model-based RL</span> improve generalization to unseen tasks on real robots?</h2>
+        <h2 id="overview-heading">Does scaling reinforcement learning in a world model improve robot policy<br class="overview-title-break"> generalization to unseen real-world tasks?</h2>
       </div>
       <div class="editorial-prose">
         <p>Collecting diverse reinforcement learning (RL) experience on physical robots is slow and expensive. Each rollout occupies hardware, exploratory actions carry safety risks, and scene resets often require human intervention. Physics-based simulators support fast, parallel interaction. Visual and physical discrepancies make sim-to-real transfer difficult.</p>
-        <p>World models predict future visual observations in response to robot actions, enabling closed-loop rollouts by alternating policy actions with predicted observations. Prior work on world-model-based RL has focused on small task sets. We investigate larger training pools using a world model that simulates novel manipulations and an automated pipeline that builds diverse, verifiable environments.</p>
+        <p>World models predict future visual observations in response to robot actions, enabling closed-loop rollouts by alternating policy actions with predicted observations. Prior work on world-model-based RL has focused on small task sets. We investigate larger training pools using a world model that simulates novel manipulations and an automated pipeline to build diverse, verifiable environments.</p>
       </div>
       <ol class="overview-contributions" aria-label="Three contributions">
         <li>
