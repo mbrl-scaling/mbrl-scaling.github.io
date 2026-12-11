@@ -11,7 +11,6 @@ const envApproval = envStory.querySelector("[data-env-approval]");
 const envArrow = envApproval.querySelector("i");
 const envWell = envStory.querySelector("[data-env-well]");
 const envPlay = envStory.querySelector("[data-env-play]");
-const envOverview = envStory.querySelector("[data-env-overview]");
 const envMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const prepareEnvMedia = prepareMethodMedia(envStory, envScroll);
 const envDuration = 12400;
@@ -33,7 +32,6 @@ let envPlaying = false;
 let envVisible = false;
 let envAutoplay = !envMotion.matches && !navigator.connection?.saveData;
 let envFollow = true;
-let envOverviewChoice;
 
 const envClamp = value => Math.max(0, Math.min(1, value));
 const envEase = value => {
@@ -83,10 +81,7 @@ function measureEnv() {
   if (!width || !height) return;
   const viewport = envScroll.clientWidth;
   const compact = width > viewport + 1;
-  const overview = compact && (envOverviewChoice ?? viewport >= width * .9);
-  envOverview.hidden = !compact;
-  envOverview.textContent = overview ? "Full size" : "Overview";
-  envOverview.setAttribute("aria-pressed", String(overview));
+  const overview = compact && viewport >= width * .9;
   envScroll.toggleAttribute("data-env-wide", overview);
   const scale = overview ? viewport / width : 1;
   envScroll.style.setProperty("--env-scale", scale);
@@ -285,13 +280,6 @@ envPlay.addEventListener("click", () => {
     showEnvBoard();
     startEnv(true);
   }
-});
-envOverview.addEventListener("click", () => {
-  envOverviewChoice = !envLayout.overview;
-  envFollow = false;
-  envScroll.scrollLeft = 0;
-  measureEnv();
-  showEnvBoard();
 });
 envScroll.addEventListener("pointerdown", () => { envFollow = false; }, { passive: true });
 envScroll.addEventListener("wheel", event => {

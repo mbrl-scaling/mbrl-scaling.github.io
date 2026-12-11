@@ -359,9 +359,9 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .results-count strong + p { color: var(--ink); font-size: 14px; font-weight: 650; }
 .results-grid {
   --chart-scale: .86;
-  --chart-base-height: clamp(250px, 28vw, 360px);
+  --chart-base-height: clamp(250px, 24vw, 320px);
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(18px, 2.4vw, 34px);
 }
 .chart { display: flex; flex-direction: column; min-width: 0; padding: 17px 20px 12px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
@@ -369,7 +369,7 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .chart-heading h3 { font-family: var(--editorial-font); font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .chart-replay { padding: 4px 0; border: 0; background: transparent; }
 .chart-intro { margin: 10px 0; }
-.chart canvas, .chart img { width: calc(100% * var(--chart-scale)); margin-inline: auto; }
+.chart canvas, .chart img { width: calc(min(100%, 560px) * var(--chart-scale)); margin-inline: auto; }
 .chart canvas { display: block; height: calc(var(--chart-base-height) * var(--chart-scale)); margin-top: 6px; }
 .chart img { height: auto; }
 .chart-note { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 5px 0 11px; }
@@ -488,11 +488,6 @@ dialog img { max-width: 100%; margin-inline: auto; }
 @media (max-width: 1100px) {
   :root { --shell: calc(100% - 80px); }
 }
-@media (min-width: 831px) {
-  @supports (grid-template-rows: subgrid) {
-    .chart { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
-  }
-}
 @media (max-width: 830px) {
   :root { --shell: calc(100% - 56px); }
   .overview-title-break { display: none; }
@@ -501,7 +496,6 @@ dialog img { max-width: 100%; margin-inline: auto; }
   .agent-console { grid-template-columns: 1fr; }
   .agent-directive { min-height: 104px; }
   .agent-rail { padding: 12px; }
-  .results-grid { grid-template-columns: 1fr; }
   .results-count { justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 12px; margin-top: 7px; text-align: left; }
   .results-count strong { grid-row: span 2; align-self: center; }
 }
