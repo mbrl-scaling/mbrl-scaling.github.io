@@ -2,9 +2,6 @@
   margin: 0;
   overflow: hidden;
   scroll-margin-top: 90px;
-  border: 1px solid #cfdae9;
-  border-radius: 18px;
-  background: #fbfdff;
   color: #213955;
 }
 .env-scroll { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-color: #99aecb #edf4fb; }
@@ -17,10 +14,6 @@
   isolation: isolate;
   min-width: 1010px;
   padding: 23px clamp(23px, 3vw, 36px) 25px;
-  background:
-    radial-gradient(ellipse at 18% 4%, #fff 13%, transparent 65%),
-    radial-gradient(ellipse at 65% 36%, #dfe9f870, transparent 66%),
-    linear-gradient(120deg,#f6f9fd,#edf3fa);
 }
 .env-head, .env-flow { display: grid; grid-template-columns: var(--env-columns); column-gap: var(--env-gap); }
 .env-head { position: relative; z-index: 2; align-items: start; margin-bottom: 17px; }
@@ -165,6 +158,3 @@
   box-shadow: 0 4px 11px #28476858;
 }
 .env-story[data-env-enhanced] [data-env-reveal] { opacity: var(--env-alpha, 0); }
-@media (max-width: 640px) {
-  .env-story { border-radius: 12px; }
-}

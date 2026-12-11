@@ -4,10 +4,7 @@
   margin: 0;
   overflow: hidden;
   scroll-margin-top: 90px;
-  border: 1px solid #cfdae9;
-  border-radius: 18px;
   color: var(--ppo-ink);
-  background: #fbfdff;
 }
 
 .ppo-board {
@@ -19,10 +16,6 @@
   grid-template-columns: minmax(0,1.04fr) minmax(0,2.1fr) minmax(0,.79fr) minmax(0,1.06fr);
   column-gap: var(--ppo-gap);
   padding: clamp(19px, 3vw, 36px) clamp(18px, 3vw, 36px) 19px;
-  background:
-    radial-gradient(ellipse at 91% 54%, #dbe9fc9e, transparent 55%),
-    radial-gradient(ellipse at 23% 45%, #fff 8%, transparent 56%),
-    linear-gradient(153deg,#f5f8fd,#eaf1fa);
 }
 
 .ppo-board > section { position: relative; z-index: 1; min-width: 0; }
@@ -241,7 +234,6 @@
   .ppo-loop { grid-column: 1 / -1; margin-top: 0; }
 }
 @media (max-width: 480px) {
-  .ppo-story { border-radius: 12px; }
   .ppo-head h4 { font-size: 13px; }
   .ppo-head p { font-size: 10px; }
   .ppo-policy-change span { padding: 3px 4px; }

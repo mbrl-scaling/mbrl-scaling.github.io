@@ -262,25 +262,20 @@ figure, h1, h2, h3, p { margin: 0; }
 .overview-contributions .editorial-prose { margin-top: 12px; }
 
 .method-media-stage { position: relative; }
-.method-preview { position: absolute; z-index: 5; inset: 0; background: #f2f6fb; pointer-events: none; }
+.method-preview { position: absolute; z-index: 5; inset: 0; background: var(--paper); pointer-events: none; }
 .method-preview img { width: 100%; height: 100%; object-fit: contain; }
 
 .chart-replay { white-space: nowrap; color: var(--accent); font-size: 12px; font-weight: 650; }
 .chart-replay:hover { text-decoration: underline; text-underline-offset: 4px; }
 .chart-replay span { margin-left: 5px; }
 
-.policy-board { overflow: hidden; border: 1px solid #cfdae9; border-radius: 18px; background: #fbfdff; }
-.policy-board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; min-height: 49px; padding: 7px clamp(11px, 2vw, 27px); border-bottom: 1px solid #d4e0ee; background: #edf3fa; }
+.policy-board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; min-height: 38px; padding-block: 2px 7px; }
 .policy-matching { color: #4a627e; font-size: 11px; }
 .policy-board-bar .motion-button { min-height: 31px; padding-inline: 10px; font-size: 11px; }
 .policy-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(17px, 2.1vw, 28px) clamp(10px, 1.75vw, 25px);
-  padding: clamp(12px, 2vw, 27px);
-  background:
-    radial-gradient(ellipse at 90% 30%, #dceaff94, transparent 70%),
-    linear-gradient(145deg, #fbfdff, #eef4fb);
 }
 .policy-case { min-width: 0; display: grid; grid-template-rows: 1fr auto; }
 .policy-case-heading { padding-bottom: 7px; }
@@ -295,7 +290,7 @@ figure, h1, h2, h3, p { margin: 0; }
 .policy-labels > span:nth-child(2)::after { background: #9fbadc; }
 .policy-labels > span:nth-child(3) { color: #684e8c; }
 .policy-labels > span:nth-child(3)::after { background: #b099cf; }
-.policy-screen { position: relative; overflow: hidden; border: 1px solid #a1b5cf; border-radius: 7px; background: #283a50; box-shadow: 0 5px 13px #294a7427; }
+.policy-screen { position: relative; overflow: hidden; background: #283a50; }
 .policy-screen::before, .policy-screen::after { content: ""; position: absolute; inset-block: 0; width: 1px; background: #eaf3ffdc; pointer-events: none; }
 .policy-screen::before { left: calc(100% / 3); }
 .policy-screen::after { left: calc(200% / 3); }
@@ -390,8 +385,7 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
   justify-content: flex-end;
   align-items: center;
   gap: 6px;
-  padding: 5px clamp(10px, 2.4vw, 26px);
-  border-top: 1px solid #d9e3f0;
+  padding-top: 5px;
 }
 .method-controls:not(:has(> button:not([hidden]))) { display: none; }
 .method-controls .motion-button { gap: 6px; min-height: 34px; padding: 0 10px; font-size: 11px; }
@@ -401,16 +395,12 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .agent-player {
   --agent-state: #315780;
   --agent-tint: #e3edf9;
-  overflow: hidden;
-  border: 1px solid #cfdbeb;
-  border-radius: 18px;
-  background: linear-gradient(144deg, #fbfdff, #ecf3fb 76%, #e5edf8);
 }
 .agent-player[data-phase="execute"] { --agent-state: #275798; --agent-tint: #dfeaff; }
 .agent-player[data-phase="recover"] { --agent-state: #815027; --agent-tint: #f7e8db; }
 .agent-player[data-phase="verify"] { --agent-state: #246254; --agent-tint: #dcefe7; }
 .agent-player[data-phase="interrupted"] { --agent-state: #8d4e3a; --agent-tint: #fae7e0; }
-.agent-tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px clamp(11px, 2vw, 23px); border-bottom: 1px solid #d6e0ee; background: #edf3fa; }
+.agent-tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .agent-tasks button {
   display: flex;
   align-items: center;
@@ -419,7 +409,7 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
   padding: 5px 8px 5px 5px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #f8fbff;
+  background: transparent;
   color: #3a526f;
   text-align: left;
   font-size: 12px;
@@ -429,15 +419,15 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .agent-tasks img { flex: none; width: clamp(45px, 6.4vw, 94px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #d9e5f5; }
 .agent-tasks button:hover { border-color: #a9c0df; }
 .agent-tasks button[aria-pressed="true"] { border-color: #91afd6; background: #e3edfd; color: #244c82; }
-.agent-console { display: grid; grid-template-columns: minmax(0, 2.34fr) minmax(230px, 1fr); align-items: start; gap: clamp(12px, 1.7vw, 22px); padding: clamp(12px, 2vw, 23px); }
+.agent-console { display: grid; grid-template-columns: minmax(0, 2.34fr) minmax(230px, 1fr); align-items: start; gap: clamp(12px, 1.7vw, 22px); margin-top: 14px; }
 .agent-live { min-width: 0; }
-.agent-camera { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid #86a0c0; border-radius: 9px; background: #17263d; box-shadow: 0 6px 18px #2b45662a; }
+.agent-camera { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #17263d; }
 .agent-camera video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .agent-player:has(.agent-transport:not([hidden])) video { cursor: pointer; }
 .agent-camera-label { position: absolute; inset: 9px 9px auto; display: flex; justify-content: space-between; gap: 6px; pointer-events: none; }
 .agent-camera-label span { padding: 4px 7px; border: 1px solid #c3d8f06b; border-radius: 4px; background: #17263adb; color: #edf5fd; font-size: 10px; font-weight: 660; }
 .agent-transport { padding-block: 7px 0; }
-.agent-rail { display: grid; align-content: start; gap: 9px; min-width: 0; padding: 12px; border: 1px solid #cad8ea; border-radius: 9px; background: #f9fcff; }
+.agent-rail { display: grid; align-content: start; gap: 9px; min-width: 0; }
 .agent-rail-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 8px; color: #294a74; font-size: 13px; }
 .agent-rail-top span { color: #516984; font-size: 10px; }
 .agent-rail-top time { font-variant-numeric: tabular-nums; }
@@ -494,7 +484,6 @@ dialog img { max-width: 100%; margin-inline: auto; }
   .scaling-heading { grid-template-columns: 1fr; gap: 10px; }
   .agent-console { grid-template-columns: 1fr; }
   .agent-directive { min-height: 104px; }
-  .agent-rail { padding: 12px; }
   .results-count { justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 12px; margin-top: 7px; text-align: left; }
   .results-count strong { grid-row: span 2; align-self: center; }
 }
@@ -515,10 +504,10 @@ dialog img { max-width: 100%; margin-inline: auto; }
   .policy-gallery { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   .policy-gallery { row-gap: 16px; }
   .policy-case-heading { padding-bottom: 5px; }
-  .agent-tasks { gap: 5px; padding: 8px; }
+  .agent-tasks { gap: 5px; }
   .agent-tasks button { display: grid; gap: 4px; align-content: start; padding: 4px; font-size: 10px; }
   .agent-tasks img { width: 100%; }
-  .agent-console { gap: 9px; padding: 8px; }
+  .agent-console { gap: 9px; }
   .agent-camera-label { inset: 6px 6px auto; }
   .agent-camera-label span { font-size: 9px; }
 }

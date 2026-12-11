@@ -1,14 +1,10 @@
 .wm-motion {
   --wm-ink: #213955;
   --wm-muted: #4f6680;
-  --wm-edge: #cfdceb;
   margin: 0;
   overflow: hidden;
   scroll-margin-top: 90px;
   color: var(--wm-ink);
-  background: #fbfdff;
-  border: 1px solid var(--wm-edge);
-  border-radius: 18px;
 }
 
 .wm-layout {
@@ -18,10 +14,6 @@
   grid-template-columns: minmax(0, .78fr) minmax(0, 1.92fr);
   gap: clamp(25px, 4.35vw, 68px);
   padding: clamp(19px, 2.65vw, 38px);
-  background:
-    radial-gradient(ellipse at 77% 24%, #dceaff80, transparent 51%),
-    radial-gradient(ellipse at 13% 65%, #e3edf9a8, transparent 61%),
-    linear-gradient(135deg, #fff, #f5f9fd 72%, #e9f1fa);
 }
 
 .wm-paths,
@@ -315,7 +307,6 @@
 }
 
 @media (max-width: 420px) {
-  .wm-motion { border-radius: 12px; }
   .wm-layout { padding: 15px 12px; }
   .wm-live { row-gap: 15px; }
   .wm-policy { padding: 4px 6px; white-space: normal; }
