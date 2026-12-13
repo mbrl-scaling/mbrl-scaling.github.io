@@ -158,7 +158,7 @@ function mountScalingChart(canvasId, stillId, chart) {
 mountScalingChart("scaling-curve", "scaling-still", {
   points: scalingPoints.map(point => ({ ...point, value: point.success })),
   axisLabel: "Success rate",
-  min: 20, max: 80, tick: 10,
+  min: 30, max: 80, tick: 10,
   tickLabel: value => `${value}%`,
   pointLabel: value => `${value.toFixed(2)}%`
 });
