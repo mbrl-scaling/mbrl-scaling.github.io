@@ -5,7 +5,6 @@
   const $ = selector => figure.querySelector(selector);
   const all = selector => [...figure.querySelectorAll(selector)];
   const stage = $("[data-wm-layout]");
-  const prepareMedia = prepareMethodMedia(figure, stage);
   const canvas = $("[data-wm-paths]");
   const pen = canvas.getContext("2d");
   const sources = all("[data-wm-source]").map(source => ({
@@ -24,8 +23,6 @@
   const action = $("[data-wm-action]");
   const prediction = $("[data-wm-predicted]");
   const flight = $("[data-wm-flight]");
-  const toggle = $("[data-wm-play]");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const rolloutStart = 2710;
   const cycleDuration = 2910;
   const duration = rolloutStart + cycleDuration * outputImages.length + 350;
@@ -35,11 +32,6 @@
 
   let shape;
   let elapsed = 0;
-  let previous;
-  let request;
-  let playing = false;
-  let visible = false;
-  let allowAutoplay = !navigator.connection?.saveData;
 
   const progress = (value, start, span) => Math.min(1, Math.max(0, (value - start) / span));
   const mix = (start, end, t) => start + (end - start) * t;
@@ -163,7 +155,7 @@
 
   function render() {
     if (!shape) return;
-    const staticView = motion.matches || elapsed >= duration;
+    const staticView = reducedMotion.matches || elapsed >= duration;
     const step = Math.min(outputImages.length - 1, Math.floor(Math.max(0, elapsed - rolloutStart) / cycleDuration));
     const time = elapsed - rolloutStart - step * cycleDuration;
     const predict = staticView ? 1 : soften(progress(time, 1020, 670));
@@ -227,73 +219,12 @@
     }
   }
 
-  function updateToggle() {
-    const label = playing ? "Pause" : elapsed >= duration ? "Replay" : "Play";
-    toggle.toggleAttribute("data-playing", playing);
-    toggle.setAttribute("aria-label", `${label} world model animation`);
-    toggle.querySelector("span").textContent = label;
-  }
-
-  function pause() {
-    playing = false;
-    previous = undefined;
-    cancelAnimationFrame(request);
-    updateToggle();
-  }
-
-  function tick(now) {
-    if (previous !== undefined) elapsed = Math.min(duration, elapsed + Math.min(now - previous, 100));
-    previous = now;
-    render();
-    if (elapsed < duration) request = requestAnimationFrame(tick);
-    else {
-      allowAutoplay = false;
-      pause();
-    }
-  }
-
-  async function play(manual = false) {
-    if (playing || motion.matches) return;
-    if (!await prepareMedia() || playing || motion.matches || (!manual && (!visible || !allowAutoplay))) return;
-    if (elapsed >= duration) elapsed = 0;
-    playing = true;
-    render();
-    updateToggle();
-    request = requestAnimationFrame(tick);
-  }
-
-  toggle.addEventListener("click", () => {
-    if (playing) {
-      allowAutoplay = false;
-      pause();
-      return;
-    }
-    allowAutoplay = true;
-    const top = figure.getBoundingClientRect().top;
-    if (top < 0 && stage.getBoundingClientRect().bottom < innerHeight * .5) {
-      figure.scrollIntoView({ block: "start", behavior: "smooth" });
-    }
-    play(true);
-  });
-
-  motion.addEventListener("change", () => {
-    toggle.hidden = motion.matches;
-    if (motion.matches) pause();
-    render();
-  });
-
   figure.setAttribute("data-wm-enhanced", "");
-  toggle.hidden = motion.matches;
   measure();
-  updateToggle();
   new ResizeObserver(measure).observe(stage);
   document.fonts?.ready.then(measure);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .30;
-    if (visible) {
-      if (allowAutoplay) play();
-    } else if (playing) {
-      pause();
-    }
-  }, { threshold: .30 }).observe(stage);
+  mountMethodReplay(figure, duration, time => {
+    elapsed = time;
+    render();
+  }, { threshold: .30 });
 })();

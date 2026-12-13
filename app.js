@@ -130,6 +130,25 @@ const pageSections = [...pageNav.querySelectorAll("a")].map(link => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
 }));
+// Keep an incoming deep link aligned while the diagrams above it settle.
+const initialSection = pageSections.find(({ link }) => link.hash === location.hash);
+if (initialSection && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  const initialJump = new AbortController();
+  const align = () => initialSection.section.scrollIntoView({ block: "start", behavior: "instant" });
+  const layoutObserver = new ResizeObserver(align);
+  function stopAligning() {
+    layoutObserver.disconnect();
+    initialJump.abort();
+  }
+  for (const event of ["pointerdown", "wheel", "keydown", "touchstart", "hashchange"]) {
+    window.addEventListener(event, stopAligning, { signal: initialJump.signal, passive: true });
+  }
+  window.addEventListener("load", () => {
+    layoutObserver.observe(document.body);
+    setTimeout(stopAligning, 1200);
+  }, { once: true, signal: initialJump.signal });
+}
+
 let activePageSection;
 let navUpdateFrame = 0;
 
@@ -188,7 +207,7 @@ function prepareMethodMedia(figure, stage) {
   const thumbnail = preview.querySelector(".method-preview-thumb img");
   const detail = preview.querySelector(".method-preview-detail");
   const detailImage = detail.querySelector("img");
-  const images = [...stage.querySelectorAll("img[data-src]")];
+  const images = [...stage.querySelectorAll("img[data-src]:not([hidden])")];
   const reel = stage.querySelector("video[data-poster]");
   let previewStarted = false;
   let loading;
@@ -237,6 +256,67 @@ function prepareMethodMedia(figure, stage) {
   }, { rootMargin: "320px 0px" });
   near.observe(stage);
   return prepare;
+}
+
+// Re-entering the viewport resumes a diagram. Replay always starts a new pass.
+function mountMethodReplay(figure, duration, draw, { threshold = .27, reset, onPlayback } = {}) {
+  const stage = figure.querySelector(".method-media-stage");
+  const button = figure.querySelector(".chart-replay");
+  const prepare = prepareMethodMedia(figure, stage);
+  let visible = false;
+  let autoplay = !navigator.connection?.saveData;
+  let elapsed = 0;
+  let previous, frame;
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = previous = undefined;
+    onPlayback?.(false);
+  }
+
+  function tick(now) {
+    elapsed = Math.min(duration, elapsed + Math.min(now - (previous ?? now), 100));
+    previous = now;
+    draw(elapsed);
+    if (elapsed < duration) frame = requestAnimationFrame(tick);
+    else {
+      autoplay = false;
+      pause();
+    }
+  }
+
+  async function play(restart = false) {
+    if (reducedMotion.matches || !await prepare()) return;
+    if (reducedMotion.matches) return;
+    if (restart) {
+      pause();
+      elapsed = 0;
+      autoplay = true;
+      reset?.();
+    } else if (!visible || !autoplay || frame !== undefined) return;
+    onPlayback?.(true);
+    draw(elapsed);
+    frame = requestAnimationFrame(tick);
+  }
+
+  button.hidden = reducedMotion.matches;
+  button.addEventListener("click", () => {
+    if (stage.getBoundingClientRect().top < header.offsetHeight) {
+      figure.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    play(true);
+  });
+  reducedMotion.addEventListener("change", () => {
+    button.hidden = reducedMotion.matches;
+    pause();
+    draw(elapsed);
+    if (visible && autoplay && !reducedMotion.matches) play();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= threshold;
+    if (visible && autoplay) play();
+    else if (!visible && frame !== undefined) pause();
+  }, { threshold }).observe(stage);
 }
 
 const policyBatch = document.querySelector("[data-policy-all]");

@@ -25,9 +25,6 @@ function agentClock(seconds) {
 function updateAgentReplay() {
   const time = agentVideo.currentTime;
   const duration = agentVideo.duration;
-  const playing = !agentVideo.paused && !agentVideo.ended;
-  agentPlay.toggleAttribute("data-playing", playing);
-  agentPlay.setAttribute("aria-label", playing ? "Pause replay" : "Play replay");
   agentPosition.textContent = agentClock(time);
   agentScrubber.value = time;
   agentScrubber.style.setProperty("--played", `${duration ? time / duration * 100 : 0}%`);
@@ -94,7 +91,11 @@ function toggleAgentPlayback() {
 }
 
 agentTabs.forEach((button, index) => button.addEventListener("click", () => selectAgentTrial(index)));
-agentPlay.addEventListener("click", toggleAgentPlayback);
+agentPlay.addEventListener("click", () => {
+  agentVideo.currentTime = 0;
+  updateAgentReplay();
+  playPreviewVideo(agentVideo);
+});
 agentVideo.addEventListener("click", () => { if (!agentVideo.controls) toggleAgentPlayback(); });
 agentScrubber.addEventListener("input", () => { agentVideo.currentTime = Number(agentScrubber.value); });
 agentChapters.addEventListener("click", event => {

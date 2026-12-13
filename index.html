@@ -9,18 +9,18 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=34">
+  <link rel="stylesheet" href="style.css?v=35">
   <link rel="stylesheet" href="environment.css?v=11">
   <link rel="stylesheet" href="world-model.css?v=5">
   <link rel="stylesheet" href="vla.css?v=2">
   <link rel="stylesheet" href="ppo.css?v=8">
-  <script src="app.js?v=12" defer></script>
+  <script src="app.js?v=13" defer></script>
   <script src="scaling.js?v=4" defer></script>
-  <script src="environment.js?v=12" defer></script>
-  <script src="world-model.js?v=2" defer></script>
-  <script src="vla.js?v=2" defer></script>
-  <script src="ppo.js?v=5" defer></script>
-  <script src="agent.js?v=3" defer></script>
+  <script src="environment.js?v=13" defer></script>
+  <script src="world-model.js?v=3" defer></script>
+  <script src="vla.js?v=3" defer></script>
+  <script src="ppo.js?v=6" defer></script>
+  <script src="agent.js?v=4" defer></script>
   <title>Scaling Reinforcement Learning in World Models | Project Page</title>
 </head>
 <body>
@@ -43,9 +43,14 @@
           <li><a href="#ppo">Policy optimization</a></li>
         </ul>
       </li>
-      <li><a href="#results">Scaling results</a></li>
-      <li><a href="#demos">Policy videos</a></li>
-      <li><a href="#agent">Agentic experiment</a></li>
+      <li>
+        <a href="#experiments">Experiments</a>
+        <ul>
+          <li><a href="#results">Scaling results</a></li>
+          <li><a href="#demos">Policy videos</a></li>
+          <li><a href="#agent">Agentic experiment</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 
@@ -71,8 +76,8 @@
 
     <section class="shell paper-column section research-overview" id="overview" aria-labelledby="overview-heading">
       <div class="section-heading">
-        <p class="eyebrow">Research overview</p>
-        <h2 id="overview-heading">Does scaling reinforcement learning in a world model improve robot policy<br class="overview-title-break"> generalization to unseen real-world tasks?</h2>
+        <h2 class="eyebrow" id="overview-heading">Overview</h2>
+        <h3 id="overview-question">Does scaling reinforcement learning in a world model improve robot policy<br class="overview-title-break"> generalization to unseen real-world tasks?</h3>
       </div>
       <div class="editorial-prose">
         <p>Collecting diverse reinforcement learning (RL) experience on physical robots is slow and expensive. Each rollout occupies hardware, exploratory actions carry safety risks, and scene resets often require human intervention. Physics-based simulators support fast, parallel interaction. Visual and physical discrepancies make sim-to-real transfer difficult.</p>
@@ -95,9 +100,9 @@
     </section>
 
     <section class="shell paper-column section section-divider method-section" id="method" aria-labelledby="method-heading">
-      <h2 class="sr-only" id="method-heading">Method</h2>
       <section class="method-chapter" id="environment-construction" aria-labelledby="env-method-heading">
         <div class="method-chapter-heading">
+          <h2 class="eyebrow" id="method-heading">Method</h2>
           <h3 id="env-method-heading">Agent-driven task construction</h3>
           <p class="editorial-prose">A VLM agent selects an initial scene from recorded robot data and writes a structured task description with visual completion criteria. It plans scene variants, edits the head-camera image, synthesizes matching wrist views, and updates the task description. An independent reviewer inspects both initial scenes and world-model rollouts to accept, revise, or reject each candidate.</p>
         </div>
@@ -232,13 +237,14 @@
             </div>
           </div>
           <div class="method-controls">
-            <button class="motion-button" type="button" data-env-play hidden><i aria-hidden="true"></i><span>Play</span></button>
+            <button class="chart-replay" type="button" data-env-play aria-label="Replay task construction animation" hidden>Replay <span aria-hidden="true">↻</span></button>
           </div>
         </figure>
       </section>
 
       <section class="method-chapter" id="world-model" aria-labelledby="wm-method-heading">
         <div class="method-chapter-heading">
+          <p class="eyebrow" aria-hidden="true">Method</p>
           <h3 id="wm-method-heading">World model architecture and inference</h3>
           <p class="editorial-prose">We fine-tune pretrained Omni on egocentric human video, handheld UMI recordings, and real-robot trajectories. At each step, the model uses a text prefix, recent observation–action history, and the policy’s encoded action chunk to predict the next head and wrist views jointly. The action chunk and predicted observation are appended to the history before the policy produces the next action chunk.</p>
         </div>
@@ -328,13 +334,14 @@
             </div>
           </div>
           <div class="method-controls">
-            <button class="motion-button" type="button" aria-label="Play world model animation" data-wm-play hidden><i aria-hidden="true"></i><span>Play</span></button>
+            <button class="chart-replay" type="button" data-wm-play aria-label="Replay world model animation" hidden>Replay <span aria-hidden="true">↻</span></button>
           </div>
         </figure>
       </section>
 
       <section class="method-chapter" id="ppo" aria-labelledby="ppo-method-heading">
         <div class="method-chapter-heading">
+          <p class="eyebrow" aria-hidden="true">Method</p>
           <h3 id="ppo-method-heading">Policy Optimization in World Model</h3>
           <h4 class="policy-subheading" id="vla-heading">Autoregressive VLA inference</h4>
           <p class="editorial-prose">Given a task instruction and a history of camera images and actions, our vision-language-action (VLA) policy generates four commands in sequence. For each command, it decodes all 14 pose and gripper fields for both arms in parallel from a shared cached prefix. It then appends the command to that prefix before predicting the next. This supports 20 Hz robot control.</p>
@@ -357,7 +364,7 @@
             </div>
           </div>
           <figcaption class="method-controls">
-            <button class="motion-button" type="button" data-vla-play aria-label="Play AR VLA animation" hidden><i aria-hidden="true"></i><span>Play</span></button>
+            <button class="chart-replay" type="button" data-vla-play aria-label="Replay AR VLA animation" hidden>Replay <span aria-hidden="true">↻</span></button>
           </figcaption>
         </figure>
         <div class="method-chapter-heading">
@@ -475,17 +482,21 @@
             </div>
           </div>
           <div class="method-controls">
-            <button class="motion-button" type="button" data-ppo-play aria-label="Play PPO training animation" hidden><i aria-hidden="true"></i><span>Play</span></button>
+            <button class="chart-replay" type="button" data-ppo-play aria-label="Replay PPO training animation" hidden>Replay <span aria-hidden="true">↻</span></button>
           </div>
         </figure>
       </section>
 
     </section>
 
-    <section class="results-section" id="results" aria-labelledby="results-heading">
-      <div class="shell paper-column section section-divider">
+    <section id="experiments" aria-labelledby="experiments-heading">
+      <div class="shell paper-column section section-divider results-section">
+        <section id="results" aria-labelledby="results-heading">
         <div class="section-heading scaling-heading">
-          <div><p class="eyebrow">Scaling results</p><h2 id="results-heading">Real-robot success across training scales</h2></div>
+          <div>
+            <h2 class="eyebrow" id="experiments-heading">Experiments</h2>
+            <h3 id="results-heading">Real-robot success across training scales</h3>
+          </div>
           <div class="scaling-summary">
             <dl aria-label="Training and test scale">
               <div>
@@ -505,19 +516,18 @@
         <div class="results-grid">
           <figure class="chart">
             <div class="chart-heading">
-              <h3>Success on unseen real-robot tasks</h3>
-              <button type="button" class="chart-replay" aria-label="Replay success rate animation" hidden>Replay <span aria-hidden="true">↻</span></button>
+              <h4>Success on unseen real-robot tasks</h4>
             </div>
             <p class="chart-intro editorial-prose">All runs start from the same supervised fine-tuning (SFT) checkpoint and train on nested pools of 16, 64, 256, and 1,024 tasks. Every policy is evaluated on the same 228 unseen real-robot tasks with identical initial scenes.</p>
             <canvas id="scaling-curve" role="img" aria-label="Success rates by training scale. SFT 41.58%, 16 tasks 48.60%, 64 tasks 58.33%, 256 tasks 66.23%, 1,024 tasks 70.70%. Shading shows 95% task-bootstrap confidence intervals for the RL policies." hidden></canvas>
             <img id="scaling-still" src="assets/scaling-curve.png?v=2" alt="Success rises from 41.58% for SFT to 48.60%, 58.33%, 66.23% and 70.70% at 16, 64, 256 and 1,024 RL training tasks." width="1584" height="720" loading="lazy">
+            <div class="chart-controls"><button type="button" class="chart-replay" aria-label="Replay success rate animation" hidden>Replay <span aria-hidden="true">↻</span></button></div>
             <p class="chart-note">The largest pool targets 16,384 initial scenes. Each scale uses 16 rollouts per training task per round.</p>
             <figcaption><i aria-hidden="true"></i> 95% task-bootstrap confidence interval</figcaption>
           </figure>
           <figure class="chart">
             <div class="chart-heading">
-              <h3>Real-robot execution time</h3>
-              <button type="button" class="chart-replay" aria-label="Replay execution time animation" hidden>Replay <span aria-hidden="true">↻</span></button>
+              <h4>Real-robot execution time</h4>
             </div>
             <p class="chart-intro editorial-prose">At the same control frequency, mean completion time for successful trials falls by 40.5%, from 13.13 s before RL to 7.81 s with the 1,024-task policy.</p>
             <canvas id="execution-time-curve" role="img" aria-label="Mean completion time of successful trials. SFT 13.13 seconds, 16 tasks 9.38 seconds, 64 tasks 8.51 seconds, 256 tasks 7.67 seconds, 1,024 tasks 7.81 seconds." hidden></canvas>
@@ -531,16 +541,17 @@
                 <tr><th scope="row">1,024</th><td>7.81 s</td></tr>
               </tbody>
             </table>
+            <div class="chart-controls"><button type="button" class="chart-replay" aria-label="Replay execution time animation" hidden>Replay <span aria-hidden="true">↻</span></button></div>
             <p class="chart-note">The 1,024-task policy completes successful trials faster than SFT across all 17 skills.</p>
           </figure>
         </div>
+        </section>
       </div>
-    </section>
 
     <section class="shell paper-column section section-divider policy-section" id="demos" aria-labelledby="demos-heading">
       <div class="section-heading">
-        <p class="eyebrow">Real-robot evaluation</p>
-        <h2 id="demos-heading">Policy behavior across training scales</h2>
+        <p class="eyebrow" aria-hidden="true">Experiments</p>
+        <h3 id="demos-heading">Policy behavior across training scales</h3>
       </div>
       <p class="editorial-prose">The 1,024-task RL policy outperforms the SFT baseline on 16 of 17 skills. To assess instruction following, we use a VLM to inspect failed real-robot trajectories. The rates of wrong-object, wrong-hand, and wrong-contact-region errors all decrease after RL.</p>
       <div class="policy-board">
@@ -548,7 +559,7 @@
           <article class="policy-case" aria-labelledby="compare-handover">
             <header class="policy-case-heading">
               <p class="policy-skill">Handover</p>
-              <h3 id="compare-handover">Hand over the cotton spool</h3>
+              <h4 id="compare-handover">Hand over the cotton spool</h4>
             </header>
             <div class="policy-player">
               <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
@@ -574,7 +585,7 @@
           <article class="policy-case" aria-labelledby="compare-place">
             <header class="policy-case-heading">
               <p class="policy-skill">Place</p>
-              <h3 id="compare-place">Place the white power strip</h3>
+              <h4 id="compare-place">Place the white power strip</h4>
             </header>
             <div class="policy-player">
               <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
@@ -600,7 +611,7 @@
           <article class="policy-case" aria-labelledby="compare-stack">
             <header class="policy-case-heading">
               <p class="policy-skill">Stack</p>
-              <h3 id="compare-stack">Stack the yellow block</h3>
+              <h4 id="compare-stack">Stack the yellow block</h4>
             </header>
             <div class="policy-player">
               <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
@@ -626,7 +637,7 @@
           <article class="policy-case" aria-labelledby="compare-pull">
             <header class="policy-case-heading">
               <p class="policy-skill">Pull</p>
-              <h3 id="compare-pull">Pull the pencil case</h3>
+              <h4 id="compare-pull">Pull the pencil case</h4>
             </header>
             <div class="policy-player">
               <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
@@ -652,7 +663,7 @@
           <article class="policy-case" aria-labelledby="compare-rotate">
             <header class="policy-case-heading">
               <p class="policy-skill">Rotate</p>
-              <h3 id="compare-rotate">Turn the bottle label forward</h3>
+              <h4 id="compare-rotate">Turn the bottle label forward</h4>
             </header>
             <div class="policy-player">
               <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
@@ -678,7 +689,7 @@
           <article class="policy-case" aria-labelledby="compare-wipe">
             <header class="policy-case-heading">
               <p class="policy-skill">Wipe</p>
-              <h3 id="compare-wipe">Wipe the plate with a blue towel</h3>
+              <h4 id="compare-wipe">Wipe the plate with a blue towel</h4>
             </header>
             <div class="policy-player">
               <div class="policy-labels" aria-hidden="true"><span>SFT</span><span>64 tasks</span><span>1,024 tasks</span></div>
@@ -710,8 +721,8 @@
 
     <section class="shell paper-column section section-divider" id="agent" aria-labelledby="agent-heading">
       <div class="section-heading">
-        <p class="eyebrow">Agentic experiment</p>
-        <h2 id="agent-heading">Planning and execution on real robots</h2>
+        <p class="eyebrow" aria-hidden="true">Experiments</p>
+        <h3 id="agent-heading">Planning and execution on real robots</h3>
       </div>
       <p class="editorial-prose">We pair GPT-6 Astra as the high-level supervisor with the RL-trained VLA as the low-level controller. Astra decomposes long-horizon goals into manipulation instructions and issues them one at a time. After each execution, Astra uses updated observations to verify the outcome and decide whether to advance, revise the instruction, or trigger recovery.</p>
       <article class="agent-player" data-agent data-phase="observe" aria-label="Real-robot agent trial replays">
@@ -739,17 +750,17 @@
               <div class="agent-camera-label" aria-hidden="true"><span>Head camera</span><span>5× playback</span></div>
             </div>
             <div class="policy-transport agent-transport" data-agent-transport hidden>
-              <button class="policy-play" type="button" data-agent-play aria-label="Play replay"><span aria-hidden="true"></span></button>
               <input type="range" min="0" max="0" step="0.01" value="0" aria-label="Replay position" disabled>
               <output aria-live="off" data-agent-position>0:00</output>
               <button class="policy-fullscreen" type="button" data-agent-fullscreen aria-label="View replay full screen" hidden><span aria-hidden="true">⛶</span></button>
+              <button class="chart-replay" type="button" data-agent-play aria-label="Replay agent trial">Replay <span aria-hidden="true">↻</span></button>
             </div>
           </div>
           <aside class="agent-rail" aria-label="Synchronized agent instructions">
             <div class="agent-rail-top"><strong>GPT-Astra</strong><span><time data-agent-time>0:00</time> trial elapsed</span></div>
             <div class="agent-directive">
               <span class="agent-phase" data-agent-phase>Observe</span>
-              <h3 data-agent-action>Locate both cups</h3>
+              <h4 data-agent-action>Locate both cups</h4>
               <p data-agent-note>Yellow cup → blue tray. Green cup → orange tray.</p>
             </div>
             <ol class="agent-chapters" data-agent-chapters aria-label="Replay chapters" hidden></ol>
@@ -758,6 +769,7 @@
         </div>
         <script type="application/json" data-agent-trials>[{"slug":"cup-exchange","title":"Cup exchange","brief":"Swap the yellow and green cups between the two trays.","result":"Trial complete","tone":"complete","speed":5,"cues":[{"phase":"Observe","title":"Locate both cups","detail":"Yellow cup → blue tray. Green cup → orange tray.","chapter":"Locate both cups","elapsed":0,"time":0.0},{"phase":"Execute","title":"Grasp the yellow cup","detail":"Use the left gripper to hold the yellow cup by its body.","chapter":null,"elapsed":8.241,"time":1.648},{"phase":"Execute","title":"Move to the blue tray","detail":"Transfer the yellow cup while keeping the green cup in place.","chapter":null,"elapsed":38.234,"time":7.647},{"phase":"Recover","title":"Recover the grasp","detail":"The verification step failed. Regrasp before moving the cup.","chapter":"Recover the grasp","elapsed":53.046,"time":10.609},{"phase":"Execute","title":"Retry the yellow-cup transfer","detail":"Place the cup upright on the free side of the blue tray.","chapter":null,"elapsed":90.828,"time":18.166},{"phase":"Recover","title":"Regrasp the yellow cup","detail":"Check the grip again before transferring the cup.","chapter":null,"elapsed":101.882,"time":20.376},{"phase":"Execute","title":"Retry the placement","detail":"Bring the cup to the free area of the blue tray.","chapter":null,"elapsed":131.925,"time":26.385},{"phase":"Recover","title":"Re-establish the grip","detail":"Hold the yellow cup steadily before trying the transfer again.","chapter":null,"elapsed":138.464,"time":27.693},{"phase":"Execute","title":"Place on the blue tray","detail":"Keep the trays and the green cup in place.","chapter":null,"elapsed":166.24,"time":33.248},{"phase":"Recover","title":"Restore a secure hold","detail":"Regrasp the yellow cup for another placement attempt.","chapter":null,"elapsed":172.928,"time":34.586},{"phase":"Execute","title":"Place the yellow cup","detail":"Set the base flat on the blue tray and release the gripper.","chapter":"Place yellow cup","elapsed":206.97,"time":41.394},{"phase":"Verify","title":"Yellow cup is in place","detail":"Confirm the yellow cup is upright and supported by the blue tray.","chapter":null,"elapsed":223.291,"time":44.658},{"phase":"Execute","title":"Grasp the green cup","detail":"Use the right gripper while leaving the yellow cup undisturbed.","chapter":null,"elapsed":230.374,"time":46.075},{"phase":"Execute","title":"Place the green cup","detail":"Move it to the orange tray and release it upright.","chapter":"Place green cup","elapsed":258.839,"time":51.768},{"phase":"Verify","title":"Verify both placements","detail":"Both cups are upright on their destination trays. Both grippers have released.","chapter":"Verify the swap","elapsed":294.113,"time":58.823}],"duration":61.3,"lastCapture":285.891,"lastFrame":57.167,"terminalReplay":58.823,"terminalElapsed":294.113,"sourceFrames":337,"chapters":[{"phase":"Observe","title":"Locate both cups","detail":"Yellow cup → blue tray. Green cup → orange tray.","chapter":"Locate both cups","elapsed":0,"time":0.0},{"phase":"Recover","title":"Recover the grasp","detail":"The verification step failed. Regrasp before moving the cup.","chapter":"Recover the grasp","elapsed":53.046,"time":10.609},{"phase":"Execute","title":"Place the yellow cup","detail":"Set the base flat on the blue tray and release the gripper.","chapter":"Place yellow cup","elapsed":206.97,"time":41.394},{"phase":"Execute","title":"Place the green cup","detail":"Move it to the orange tray and release it upright.","chapter":"Place green cup","elapsed":258.839,"time":51.768},{"phase":"Verify","title":"Verify both placements","detail":"Both cups are upright on their destination trays. Both grippers have released.","chapter":"Verify the swap","elapsed":294.113,"time":58.823}],"preview":"assets/agent-cup-exchange-preview.mp4","full":"assets/agent-cup-exchange-demo.mp4","poster":"assets/agent-cup-exchange-poster.webp"},{"slug":"tabletop","title":"Tabletop organization","brief":"Upright the striped cup, load two blocks, and stack it inside the mug.","result":"Final state unverified","tone":"unverified","speed":5,"cues":[{"phase":"Observe","title":"Inspect the tabletop","detail":"Identify the fallen cup, the two blocks, and the receiving mug.","chapter":"Inspect the scene","elapsed":0,"time":0.0},{"phase":"Execute","title":"Grasp the striped cup","detail":"Use the right gripper to hold the fallen cup.","chapter":null,"elapsed":5.982,"time":1.196},{"phase":"Execute","title":"Upright the striped cup","detail":"Set its base on the table before opening the gripper.","chapter":"Upright the cup","elapsed":43.956,"time":8.791},{"phase":"Execute","title":"Pick up the red block","detail":"Keep the upright cup stable on the table.","chapter":null,"elapsed":66.406,"time":13.281},{"phase":"Execute","title":"Insert the red block","detail":"Release the red block inside the striped cup.","chapter":"Load the blocks","elapsed":92.729,"time":18.546},{"phase":"Execute","title":"Pick up the blue block","detail":"Leave the red block inside the cup.","chapter":null,"elapsed":116.081,"time":23.216},{"phase":"Execute","title":"Insert the blue block","detail":"Release the blue block into the same cup.","chapter":null,"elapsed":142.56,"time":28.512},{"phase":"Execute","title":"Grasp the loaded cup","detail":"Keep the cup upright as the gripper takes hold.","chapter":null,"elapsed":159.158,"time":31.832},{"phase":"Execute","title":"Stack the striped cup","detail":"Nest the loaded cup in the clear mug and release it.","chapter":"Stack the cup","elapsed":182.288,"time":36.458},{"phase":"Verify","title":"Inspect the stack","detail":"The stack is visible. The cup walls obscure the bottom.","chapter":"Inspect the stack","elapsed":212.962,"time":42.592},{"phase":"Verify","title":"Final state unverified","detail":"The verifier could confirm the stack. It could not confirm both blocks inside.","chapter":null,"elapsed":278.636,"time":43.95}],"duration":46.4333,"lastCapture":208.035,"lastFrame":41.6,"terminalReplay":43.95,"terminalElapsed":278.636,"sourceFrames":257,"chapters":[{"phase":"Observe","title":"Inspect the tabletop","detail":"Identify the fallen cup, the two blocks, and the receiving mug.","chapter":"Inspect the scene","elapsed":0,"time":0.0},{"phase":"Execute","title":"Upright the striped cup","detail":"Set its base on the table before opening the gripper.","chapter":"Upright the cup","elapsed":43.956,"time":8.791},{"phase":"Execute","title":"Insert the red block","detail":"Release the red block inside the striped cup.","chapter":"Load the blocks","elapsed":92.729,"time":18.546},{"phase":"Execute","title":"Stack the striped cup","detail":"Nest the loaded cup in the clear mug and release it.","chapter":"Stack the cup","elapsed":182.288,"time":36.458},{"phase":"Verify","title":"Inspect the stack","detail":"The stack is visible. The cup walls obscure the bottom.","chapter":"Inspect the stack","elapsed":212.962,"time":42.592}],"preview":"assets/agent-tabletop-preview.mp4","full":"assets/agent-tabletop-demo.mp4","poster":"assets/agent-tabletop-poster.webp"},{"slug":"cooking","title":"Cooking","brief":"Wipe the plate, add the rice dumpling, then move the plate into the microwave.","result":"Recording interrupted","tone":"interrupted","speed":5,"cues":[{"phase":"Observe","title":"Locate the sponge","detail":"Identify the sponge, plate, rice dumpling, and open microwave.","chapter":"Locate the sponge","elapsed":0,"time":0.0},{"phase":"Execute","title":"Grasp the sponge","detail":"Pick up the sponge to prepare the plate.","chapter":null,"elapsed":6.695,"time":1.339},{"phase":"Execute","title":"Wipe the plate","detail":"Move the sponge across the inside of the plate.","chapter":"Wipe the plate","elapsed":34.003,"time":6.801},{"phase":"Execute","title":"Set down the sponge","detail":"Clear the plate and release the sponge on the table.","chapter":null,"elapsed":82.899,"time":16.58},{"phase":"Execute","title":"Pick up the rice dumpling","detail":"Use the left gripper to lift the food.","chapter":null,"elapsed":103.997,"time":20.799},{"phase":"Execute","title":"Place the food on the plate","detail":"Release it only after the plate supports it.","chapter":"Plate the food","elapsed":130.609,"time":26.122},{"phase":"Execute","title":"Grip the plate rim","detail":"Keep the food supported as the gripper takes hold.","chapter":null,"elapsed":155.398,"time":31.08},{"phase":"Recover","title":"Restore the food placement","detail":"Put the food back on the plate before lifting again.","chapter":"Recover the placement","elapsed":198.094,"time":39.619},{"phase":"Execute","title":"Grip the plate again","detail":"Use the right gripper and protect the food placement.","chapter":null,"elapsed":223.262,"time":44.652},{"phase":"Execute","title":"Begin the transfer","detail":"Bring the loaded plate toward the open microwave.","chapter":null,"elapsed":270.162,"time":54.032},{"phase":"Recover","title":"Retry the plate-rim grip","detail":"Recover a secure hold before continuing the transfer.","chapter":null,"elapsed":277.511,"time":55.502},{"phase":"Recover","title":"Check the grip again","detail":"The plate is still on the table. Retry the rim grasp.","chapter":null,"elapsed":321.539,"time":64.308},{"phase":"Execute","title":"Transfer toward the microwave","detail":"Carry the loaded plate toward the open microwave.","chapter":"Transfer the plate","elapsed":360.05,"time":72.01},{"phase":"Interrupted","title":"Recording interrupted","detail":"The connection ended during the transfer. Final placement was unverified.","chapter":null,"elapsed":380.327,"time":76.065}],"duration":78.5333,"lastCapture":370.857,"lastFrame":74.167,"terminalReplay":76.065,"terminalElapsed":380.327,"sourceFrames":481,"chapters":[{"phase":"Observe","title":"Locate the sponge","detail":"Identify the sponge, plate, rice dumpling, and open microwave.","chapter":"Locate the sponge","elapsed":0,"time":0.0},{"phase":"Execute","title":"Wipe the plate","detail":"Move the sponge across the inside of the plate.","chapter":"Wipe the plate","elapsed":34.003,"time":6.801},{"phase":"Execute","title":"Place the food on the plate","detail":"Release it only after the plate supports it.","chapter":"Plate the food","elapsed":130.609,"time":26.122},{"phase":"Recover","title":"Restore the food placement","detail":"Put the food back on the plate before lifting again.","chapter":"Recover the placement","elapsed":198.094,"time":39.619},{"phase":"Execute","title":"Transfer toward the microwave","detail":"Carry the loaded plate toward the open microwave.","chapter":"Transfer the plate","elapsed":360.05,"time":72.01}],"preview":"assets/agent-cooking-preview.mp4","full":"assets/agent-cooking-demo.mp4","poster":"assets/agent-cooking-poster.webp"}]</script>
       </article>
+    </section>
     </section>
   </main>
 

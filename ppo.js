@@ -4,7 +4,6 @@
 
   const find = selector => figure.querySelector(selector);
   const board = find("[data-ppo-board]");
-  const prepareMedia = prepareMethodMedia(figure, board);
   const canvas = find("[data-ppo-paths]");
   const ink = canvas.getContext("2d");
   const flights = find("[data-ppo-flights]");
@@ -12,8 +11,6 @@
   const advantages = find("[data-ppo-advantages]");
   const update = find("[data-ppo-update]");
   const loop = find("[data-ppo-loop]");
-  const button = find("[data-ppo-play]");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 820px)");
   const duration = 11600;
   const rows = [...tracks.children].map(track => {
@@ -34,11 +31,6 @@
 
   let layout;
   let elapsed = 0;
-  let frame;
-  let last;
-  let playing = false;
-  let visible = false;
-  let autoplay = !navigator.connection?.saveData;
 
   const between = (time, start, span) => Math.max(0, Math.min(1, (time - start) / span));
   const ease = t => t * t * (3 - 2 * t);
@@ -154,7 +146,7 @@
 
   function render() {
     if (!layout) return;
-    const staticView = motion.matches;
+    const staticView = reducedMotion.matches;
     const time = staticView ? duration : elapsed;
     ink?.clearRect(0, 0, layout.width, layout.height);
     rows.forEach((row, lane) => {
@@ -191,64 +183,12 @@
     trace(layout.feedback, "#4a75b0", feedback, true);
   }
 
-  function updateButton() {
-    const label = playing ? "Pause" : elapsed === duration ? "Replay" : "Play";
-    button.toggleAttribute("data-playing", playing);
-    button.setAttribute("aria-label", `${label} PPO training animation`);
-    button.querySelector("span").textContent = label;
-  }
-
-  function pause() {
-    playing = false;
-    last = undefined;
-    cancelAnimationFrame(frame);
-    updateButton();
-  }
-
-  function tick(now) {
-    if (last !== undefined) elapsed = Math.min(duration, elapsed + Math.min(now - last, 100));
-    last = now;
-    render();
-    if (elapsed < duration) frame = requestAnimationFrame(tick);
-    else {
-      autoplay = false;
-      pause();
-    }
-  }
-
-  async function play(manual = false) {
-    if (playing || motion.matches) return;
-    if (!await prepareMedia() || playing || motion.matches || (!manual && (!visible || !autoplay))) return;
-    if (elapsed === duration) elapsed = 0;
-    playing = true;
-    updateButton();
-    frame = requestAnimationFrame(tick);
-  }
-
-  button.addEventListener("click", () => {
-    autoplay = !playing;
-    if (playing) {
-      pause();
-    } else {
-      if (figure.getBoundingClientRect().top < document.querySelector(".site-header").offsetHeight) {
-        figure.scrollIntoView({ block: "start", behavior: "smooth" });
-      }
-      play(true);
-    }
-  });
-  motion.addEventListener("change", () => {
-    button.hidden = motion.matches;
-    if (motion.matches) pause();
-    render();
-  });
   figure.setAttribute("data-ppo-enhanced", "");
-  button.hidden = motion.matches;
   measure();
   new ResizeObserver(measure).observe(board);
   document.fonts?.ready.then(measure);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .27;
-    if (visible && autoplay) play();
-    else if (!visible && playing) pause();
-  }, { threshold: .27 }).observe(board);
+  mountMethodReplay(figure, duration, time => {
+    elapsed = time;
+    render();
+  });
 })();

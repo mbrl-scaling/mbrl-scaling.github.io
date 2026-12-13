@@ -10,9 +10,6 @@ const envStack = envStory.querySelector(".env-stack");
 const envApproval = envStory.querySelector("[data-env-approval]");
 const envArrow = envApproval.querySelector("i");
 const envWell = envStory.querySelector("[data-env-well]");
-const envPlay = envStory.querySelector("[data-env-play]");
-const envMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const prepareEnvMedia = prepareMethodMedia(envStory, envScroll);
 const envDuration = 12400;
 const envLanes = [...envStory.querySelectorAll("[data-env-lane]")].map(lane => ({
   lane,
@@ -26,11 +23,7 @@ const envLanes = [...envStory.querySelectorAll("[data-env-lane]")].map(lane => (
 }));
 let envLayout;
 let envTime = 0;
-let envLast;
-let envFrame;
 let envPlaying = false;
-let envVisible = false;
-let envAutoplay = !envMotion.matches && !navigator.connection?.saveData;
 let envFollow = true;
 
 const envClamp = value => Math.max(0, Math.min(1, value));
@@ -182,7 +175,7 @@ function followEnvBoard() {
 
 function renderEnv() {
   if (!envLayout) return;
-  const reduced = envMotion.matches;
+  const reduced = reducedMotion.matches;
   const timeline = reduced ? envDuration : envTime;
   envInk?.clearRect(0, 0, envLayout.width, envLayout.height);
   const scan = envAt(timeline, 170, 1630);
@@ -225,86 +218,27 @@ function renderEnv() {
   followEnvBoard();
 }
 
-function updateEnvPlay() {
-  const label = envPlaying ? "Pause" : envTime >= envDuration ? "Replay" : "Play";
-  envPlay.toggleAttribute("data-playing", envPlaying);
-  envPlay.querySelector("span").textContent = label;
-  envPlay.setAttribute("aria-label", `${label} task construction animation`);
-}
-
-function pauseEnv() {
-  envPlaying = false;
-  envRecordings.pause();
-  cancelAnimationFrame(envFrame);
-  envLast = undefined;
-  updateEnvPlay();
-}
-
-function stepEnv(now) {
-  if (envLast !== undefined) envTime = Math.min(envTime + Math.min(now - envLast, 100), envDuration);
-  envLast = now;
-  renderEnv();
-  if (envTime < envDuration) envFrame = requestAnimationFrame(stepEnv);
-  else {
-    envAutoplay = false;
-    pauseEnv();
-  }
-}
-
-async function startEnv(manual = false) {
-  if (envPlaying || envMotion.matches) return;
-  if (!await prepareEnvMedia() || envPlaying || envMotion.matches || (!manual && (!envVisible || !envAutoplay))) return;
-  if (envTime >= envDuration) {
-    envTime = 0;
-    if (envRecordings.readyState) envRecordings.currentTime = 0;
-    if (!envLayout?.overview && envFollow) envScroll.scrollLeft = 0;
-  }
-  envPlaying = true;
-  if (!envRecordings.ended) envRecordings.play().catch(() => {});
-  updateEnvPlay();
-  envFrame = requestAnimationFrame(stepEnv);
-}
-
-function showEnvBoard() {
-  if (envScroll.getBoundingClientRect().top < document.querySelector(".site-header").offsetHeight) {
-    envStory.scrollIntoView({ block: "start", behavior: envMotion.matches ? "instant" : "smooth" });
-  }
-}
-
-envPlay.addEventListener("click", () => {
-  envAutoplay = !envPlaying;
-  if (envPlaying) {
-    pauseEnv();
-  } else {
-    envFollow = true;
-    showEnvBoard();
-    startEnv(true);
-  }
-});
 envScroll.addEventListener("pointerdown", () => { envFollow = false; }, { passive: true });
 envScroll.addEventListener("wheel", event => {
   if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) envFollow = false;
 }, { passive: true });
-envMotion.addEventListener("change", event => {
-  envPlay.hidden = event.matches;
-  if (event.matches) {
-    envAutoplay = false;
-    envTime = envDuration;
-    pauseEnv();
-    renderEnv();
-  }
-});
 envStory.setAttribute("data-env-enhanced", "");
-envPlay.hidden = envMotion.matches;
 measureEnv();
-updateEnvPlay();
 new ResizeObserver(measureEnv).observe(envBoard);
 new ResizeObserver(measureEnv).observe(envScroll);
-new IntersectionObserver(([entry]) => {
-  envVisible = entry.intersectionRatio >= .26;
-  if (envVisible) {
-    if (envAutoplay) startEnv();
-  } else if (envPlaying) {
-    pauseEnv();
+mountMethodReplay(envStory, envDuration, time => {
+  envTime = time;
+  renderEnv();
+}, {
+  threshold: .26,
+  reset() {
+    envFollow = true;
+    envRecordings.currentTime = 0;
+    if (!envLayout?.overview) envScroll.scrollLeft = 0;
+  },
+  onPlayback(playing) {
+    envPlaying = playing;
+    if (!playing) envRecordings.pause();
+    else if (!envRecordings.ended) envRecordings.play().catch(() => {});
   }
-}, { threshold: .26 }).observe(envScroll);
+});

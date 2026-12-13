@@ -2,17 +2,13 @@
   const figure = document.querySelector("[data-vla-story]");
   if (!figure) return;
   const board = figure.querySelector(".vla-board");
-  const prepare = prepareMethodMedia(figure, board);
-  const button = figure.querySelector("[data-vla-play]");
   const narrow = matchMedia("(max-width: 820px)");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const blue = "#437bc6", violet = "#8175c0";
   const sub = n => String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
   const progress = (t, start, span) => Math.max(0, Math.min(1, (t - start) / span));
   const ease = t => t * t * (3 - 2 * t);
   const start = 1900, cycle = 2820, duration = start + 4 * cycle;
-  let render, elapsed = 0, last, frame, playing = false, visible = false;
-  let autoplay = !navigator.connection?.saveData;
+  let render, elapsed = 0;
 
   function node(parent, tag, attrs) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -292,7 +288,7 @@
     const decode = decoder(svg, wires, mobile, output.slots);
     let previous;
     render = () => {
-      const time = reduced.matches ? duration : elapsed;
+      const time = reducedMotion.matches ? duration : elapsed;
       const index = Math.min(3, Math.max(0, Math.floor((time - start) / cycle)));
       const phase = time - start - index * cycle;
       if (previous === undefined || time < start || previous < start) drawInput(time);
@@ -304,59 +300,10 @@
     render();
   }
 
-  function controls() {
-    const label = playing ? "Pause" : elapsed === duration ? "Replay" : "Play";
-    button.hidden = reduced.matches;
-    button.toggleAttribute("data-playing",playing);
-    button.setAttribute("aria-label", label+" AR VLA animation");
-    button.querySelector("span").textContent = label;
-  }
-
-  function pause() {
-    cancelAnimationFrame(frame);
-    last = undefined;
-    playing = false;
-    controls();
-  }
-
-  function tick(now) {
-    elapsed = Math.min(duration, elapsed + Math.min(now - (last ?? now),100));
-    last = now;
-    render();
-    if (elapsed < duration) frame = requestAnimationFrame(tick);
-    else {
-      autoplay = false;
-      pause();
-    }
-  }
-
-  async function play(manual = false) {
-    if (playing || reduced.matches || !await prepare()) return;
-    if (playing || reduced.matches || !autoplay || (!manual && !visible)) return;
-    if (elapsed === duration) elapsed = 0;
-    playing = true;
-    controls();
-    frame = requestAnimationFrame(tick);
-  }
-
-  button.addEventListener("click", () => {
-    autoplay = !playing;
-    if (playing) return pause();
-    if (figure.getBoundingClientRect().top < document.querySelector(".site-header").offsetHeight)
-      figure.scrollIntoView({block:"start",behavior:"smooth"});
-    play(true);
-  });
-  reduced.addEventListener("change", () => {
-    pause();
-    render();
-    if (visible && autoplay) play();
-  });
-  narrow.addEventListener("change",layout);
+  narrow.addEventListener("change", layout);
   layout();
-  controls();
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .27;
-    if (visible && autoplay) play();
-    else if (!visible && playing) pause();
-  }, {threshold:.27}).observe(board);
+  mountMethodReplay(figure, duration, time => {
+    elapsed = time;
+    render();
+  });
 })();
