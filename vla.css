@@ -1,0 +1,43 @@
+.policy-subheading {
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  font: 500 1.3rem/1.3 var(--editorial-font);
+  letter-spacing: -.014em;
+}
+
+.vla-story { scroll-margin-top: 90px; }
+.vla-board {
+  display: grid;
+  grid-template-columns: 300fr 570fr;
+  gap: 0 4.61%;
+  margin-inline: 3.47%;
+  isolation: isolate;
+}
+.vla-board svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vla-context { grid-column: 1 / -1; position: relative; aspect-ratio: 912 / 135; }
+.vla-context img {
+  position: absolute;
+  width: 11.4%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #8da3bd, 0 5px 13px #25447324;
+}
+.vla-sft { aspect-ratio: 300 / 320; }
+.vla-decode { aspect-ratio: 570 / 320; }
+.vla-board text { fill: #455f7a; font-size: 11px; }
+.vla-board .heading { font-size: 17px; font-weight: 700; letter-spacing: -.25px; fill: #254e78; }
+.vla-board .label { font-size: 12px; font-weight: 650; fill: #294e75; }
+.vla-board .query { fill: #187573; font-weight: 600; }
+.vla-board .value { fill: #92621e; font-weight: 600; }
+.vla-board .token { font: italic 16px Georgia, serif; }
+.vla-board .shadow { filter: drop-shadow(0 4px 5px #20427218); }
+
+@media (max-width: 820px) {
+  .vla-board { max-width: 460px; margin: auto; grid-template-columns: 1fr; }
+  .vla-context { aspect-ratio: 350 / 217; }
+  .vla-context img { width: 23.43%; }
+  .vla-sft { aspect-ratio: 350 / 260; }
+  .vla-decode { aspect-ratio: 350 / 324; }
+  .vla-board .heading { font-size: 16px; }
+  .vla-decode .token { font-size: 12px; }
+  .vla-board .field { font-size: 10px; }
+}
