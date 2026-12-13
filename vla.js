@@ -6,11 +6,11 @@
   const button = figure.querySelector("[data-vla-play]");
   const narrow = matchMedia("(max-width: 820px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const blue = "#527eb9", teal = "#248c86", gold = "#c08b36";
+  const blue = "#437bc6", violet = "#8175c0";
   const sub = n => String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
   const progress = (t, start, span) => Math.max(0, Math.min(1, (t - start) / span));
   const ease = t => t * t * (3 - 2 * t);
-  const cycle = 1920, start = 3940, duration = start + cycle * 4;
+  const start = 1900, cycle = 2820, duration = start + 4 * cycle;
   let render, elapsed = 0, last, frame, playing = false, visible = false;
   let autoplay = !navigator.connection?.saveData;
 
@@ -39,229 +39,268 @@
     return node(parent, "path", {d, fill: "none", stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round"});
   }
 
-  function fade(el, opacity) { el.style.opacity = opacity.toFixed(3); }
-
-  // Settled parts of the diagram stay still while the next stage runs.
-  function stage(draw, end) {
-    let previous;
-    return t => {
-      const time = Math.min(t,end);
-      if (time !== previous) draw(time);
-      previous = time;
-    };
+  function fade(el, opacity) {
+    if (el.style.opacity === "" || Number(el.style.opacity) !== opacity)
+      el.style.opacity = opacity.toFixed(3);
   }
 
-  // Animate along the same SVG path that defines the connector.
-  function signal(parent, d, color = blue, base = true) {
-    if (base) line(parent, d, color).setAttribute("opacity", .34);
+  function signal(parent, d, color = blue, width = 1.1) {
+    fade(line(parent, d, color, width), .28);
     const pulse = line(parent, d, color, 3);
     pulse.setAttribute("pathLength", 100);
-    pulse.setAttribute("stroke-dasharray", "7 110");
-    return phase => {
-      if (phase === 0 || phase === 1) {
-        pulse.style.opacity = "0";
-        return;
-      }
-      fade(pulse, Math.min(1, phase * 8, (1 - phase) * 8));
-      pulse.setAttribute("stroke-dashoffset", 7 - phase * 107);
+    pulse.setAttribute("stroke-dasharray", "9 110");
+    return p => {
+      fade(pulse, Math.min(1, p * 8, (1 - p) * 8));
+      if (p > 0 && p < 1) pulse.setAttribute("stroke-dashoffset", 9 - p * 109);
     };
   }
 
-  function context(svg, mobile) {
-    const w = mobile ? 350 : 912, h = mobile ? 217 : 135;
-    const defs = node(svg, "defs", {});
-    const grad = node(defs, "linearGradient", {id:"vla-glass", x2:".9", y2:"1"});
-    node(grad, "stop", {offset:0, "stop-color":"#f6faff"});
-    node(grad, "stop", {offset:1, "stop-color":"#d9e7fc"});
-    const modelX = mobile ? 202 : 738;
-    const historyY = mobile ? 167 : 75;
-    const first = mobile ? 1 : 234, step = mobile ? 133 : 168;
-    const width = mobile ? 82 : 104;
-    text(svg, 1, 24, "Policy inputs", "heading", "start");
-    text(svg, first, mobile ? 130 : 24, "Interleaved history", mobile ? "label" : "heading", "start");
-    const prompts = group(svg);
-    box(prompts, 1, 43, 165, 26, "#e8eff8", "#c3d4e8");
-    text(prompts, 83, 60, "System prompt", "label");
-    box(prompts, 1, 75, 165, 29, "#eef4fb", "#c3d4e8");
-    text(prompts, 83, 94, "“Stack the green block”", "label");
-    const inputs = signal(svg, mobile ? "M166 58 H199" : "M166 75 H233");
-    const history = signal(svg, mobile ? "M308 143 Q308 120 274 99" : "M674 75 H735");
-    line(svg, mobile ? "M193 54l6 4-6 4" : "M729 71l6 4-6 4",blue);
+  function inputs(svg, wires, mobile) {
+    const width = mobile ? 350 : 912, height = mobile ? 516 : 416;
+    const size = mobile ? 82 : 106;
     const frames = [...board.querySelectorAll("img[data-src]")];
-    const actions = [];
+    const tags = [];
+    if (mobile) {
+      text(svg, 1, 20, "Policy inputs", "heading", "start");
+      text(svg, 349, 20, "System prompt + task instruction", "", "end");
+    } else {
+      text(svg, 1, 26, "Policy inputs", "heading", "start");
+      text(svg, 1, 45, "System prompt + task instruction", "", "start");
+    }
+    const prompt = group(svg, 1, mobile ? 32 : 62);
+    box(prompt, 0, 0, mobile ? 348 : 171, 30, "#e9f1fc", "#bdcfe7", 8);
+    text(prompt, mobile ? 174 : 85.5, 20, "“Stack the green block”", "label");
+    if (!mobile) text(svg, 1, 120, "Observation–action history", "label", "start");
+
     frames.forEach((image, i) => {
-      const x = first + step * i;
-      image.style.left = x / w * 100 + "%";
-      image.style.top = (historyY - width * 9/32) / h * 100 + "%";
+      const x = mobile ? 1 + i * 133 : 33;
+      const y = mobile ? 104 : 168 + i * 84;
+      image.style.width = size / width * 100 + "%";
+      image.style.left = x / width * 100 + "%";
+      image.style.top = (y - size * 9/32) / height * 100 + "%";
       if (i === 2) return;
-      const action = group(svg, x + (step + width) / 2, historyY);
-      line(action, `M${(width-step)/2} 0 H${(step-width)/2}`);
-      box(action, -19, -13, 38, 26, "#fff5dc", "#dfc48b");
-      text(action, 0, 4, i ? "aₜ₋₁" : "aₜ₋₂", "token value");
-      actions.push(action);
+      const tag = group(svg, mobile ? x + 107 : 86, mobile ? y : y + 42);
+      line(tag, mobile ? "M-25 0H26" : "M0 -10V10");
+      box(tag, -18, -9, 36, 18, "#edf2fb", "#c5d4ec", 5);
+      text(tag, 0, 4, i ? "aₜ₋₁" : "aₜ₋₂", "token");
+      tags.push(tag);
     });
-    const model = group(svg, modelX, mobile ? 18 : 31, "shadow");
-    const mw = w - modelX - 7;
+    const links = mobile
+      ? ["M175 62V81", "M175 127V153"]
+      : ["M172 77C212 77 194 193 240 193", "M139 168C202 168 191 207 240 207",
+         "M139 252C193 252 200 221 240 221", "M139 336C215 336 190 235 240 235"];
+    const paths = links.map(d => signal(wires, d));
+    return time => {
+      fade(prompt, .54 + .46 * progress(time, 0, 300));
+      frames.forEach((img, i) => {
+        const p = ease(progress(time, 200 + i * 290, 450));
+        fade(img, .48 + .52 * p);
+        img.style.transform = `translateY(${5 * (1 - p)}px)`;
+      });
+      tags.forEach((tag, i) => fade(tag, .36 + .64 * progress(time, 430 + i * 290, 300)));
+      paths.forEach((move, i) => move(progress(time, mobile ? i * 920 : 570 + i * 160, 640)));
+    };
+  }
+
+  function policy(svg, mobile) {
+    const defs = node(svg, "defs", {});
+    const glass = node(defs, "linearGradient", {id: "vla-glass", x2: ".9", y2: "1"});
+    node(glass, "stop", {offset: 0, "stop-color": "#f7fbff"});
+    node(glass, "stop", {offset: 1, "stop-color": "#d8e7fd"});
+    const panel = group(svg, mobile ? 47 : 240, mobile ? 153 : 136, "shadow");
+    const w = mobile ? 246 : 157, h = mobile ? 72 : 155;
     for (let i = 2; i >= 0; i--)
-      box(model, 3*i, 3*i, mw, 75, "url(#vla-glass)", "#a1bbdc", 10);
-    const layers = [0,1,2].map(i => {
-      const layer = group(model, mw/2, 26 - i*5);
-      node(layer, "path", {d:"M-18 0 L0 -8 L18 0 L0 8Z", fill:["#80a7d9","#b2cced","#d2e5fc"][i], stroke:blue});
+      box(panel, i * 3, i * 3, w, h, "url(#vla-glass)", "#a4bedf", 13);
+    const icon = group(panel, mobile ? 36 : w/2, mobile ? 45 : 51);
+    const layers = ["#78a4e1", "#aac9ef", "#d8e8ff"].map((fill, i) => {
+      const layer = group(icon);
+      node(layer, "path", {d: "M-23 0L0 -11L23 0L0 11Z", fill, stroke: blue});
       return layer;
     });
-    text(model, mw/2, 50, "AR VLA", "label");
-    text(model, mw/2, 65, "Native LM head");
-    line(svg, `M0 ${h-4} H${w}`, "#d5deeb");
-    return t => {
-      inputs(progress(t, 120, 450));
-      history(progress(t, 1210, 490));
-      frames.forEach((img, i) => {
-        const p = ease(progress(t, 260 + i*400, 430));
-        fade(img, .55 + .45*p);
-        img.style.transform = `translateY(${(1-p)*5}px)`;
+    text(panel, mobile ? 145 : w/2, mobile ? 27 : 88, "AR VLA", "heading");
+    const cache = group(panel, mobile ? 67 : 10, mobile ? 38 : 103);
+    box(cache, 0, 0, mobile ? 172 : 137, mobile ? 24 : 39, "#f6faff", "#b9cee9", 7);
+    text(cache, mobile ? 43 : 68, mobile ? 16 : 14, "Cached prefix", "label");
+    const memory = [0,1,2].map(i => {
+      const x = (mobile ? 87 : 28) + i * 28, y = mobile ? 4 : 19;
+      box(cache, x, y, 24, 16, "#e6effb", "#d4e0f1", 4);
+      const chip = group(cache, x, y);
+      box(chip, 0, 0, 24, 16, "#cddffc", "#93b5eb", 4);
+      text(chip, 12, 12, "c" + sub(i+1), "token");
+      return chip;
+    });
+    return (time, phase) => {
+      layers.forEach((layer, i) => {
+        const rise = Math.sin(Math.PI * progress(time, 1380 + 70 * i, 550))
+          + Math.sin(Math.PI * progress(phase, 70 * i, 620));
+        layer.setAttribute("transform", `translate(0 ${-i * 8 - 4 * rise})`);
       });
-      actions.forEach((a,i) => fade(a, .35 + .65*progress(t, 500 + i*400, 330)));
-      layers.forEach((layer,i) => {
-        const pulse = Math.sin(Math.PI*progress(t, 1400+i*100, 650));
-        layer.setAttribute("transform", `translate(${mw/2} ${26-i*5-pulse*5})`);
-      });
+      memory.forEach((chip, i) => fade(chip, ease(progress(time, start + i * cycle + 2430, 310))));
     };
   }
 
-  function training(svg, mobile) {
-    const w = mobile ? 350 : 300;
-    const top = mobile ? 88 : 102, gap = mobile ? 44 : 54, dx = w-94;
-    text(svg, 1, 28, "Supervised fine-tuning", "heading", "start");
-    text(svg, 1, 48, "Shuffle query–value pairs within each command", "", "start");
-    const pairs = [["Lx","v₁"], ["Lgrip","v₇"], ["Rrz","v₁₃"]];
-    const paths = group(svg);
-    function pair(x, y, fields) {
-      const g = group(svg, x, y, "shadow");
-      box(g, 0, -17, 93, 34, "#f9fcff", "#c4d4e5", 8);
-      box(g, 4, -13, 43, 26, "#e0f3ef", "#9bcec8", 5);
-      text(g, 25, 4, fields[0], "query");
-      const value = group(g);
-      box(value, 51, -13, 38, 26, "#fff1cd", "#dfc186", 5);
-      text(value, 70, 4, fields[1], "token value");
-      return {g, value};
+  function outputs(svg, wires, mobile) {
+    const slots = [];
+    if (mobile) {
+      text(svg, 6, 501, "Action chunk", "heading", "start");
+      text(svg, 325, 501, "4 commands · 20 Hz control", "", "end");
+    } else {
+      text(svg, 733, 26, "Action chunk", "heading", "start");
+      text(svg, 733, 45, "4 commands · 20 Hz control", "", "start");
     }
-    const lanes = pairs.map((fields, i) => {
-      const y = top + gap*i, end = top + gap*[1,2,0][i];
-      const from = pair(1,y,fields), to = pair(dx,end,fields);
-      const moving = pair(0,0,fields);
-      const d = `M94 ${y} C${w*.51} ${y} ${w*.49} ${end} ${dx} ${end}`;
-      const travel = signal(paths, d, [teal,blue,"#8872ad"][i]);
-      return t => {
-        const p = ease(progress(t,1710+i*490,650));
-        travel(p);
-        fade(from.g, 1-.23*p);
-        fade(to.g, .32 + .68*progress(p,.81,.19));
-        fade(moving.g, Math.min(1,p*6,(1-p)*6));
-        moving.g.setAttribute("transform", `translate(${1+(dx-1)*p} ${y+(end-y)*ease(p)})`);
-        const pulse = Math.sin(Math.PI*progress(t,3330,610));
-        to.value.setAttribute("transform", `translate(0 ${-4*pulse})`);
-        fade(to.value, .66 + .34*progress(t,3330,250));
-      };
-    });
-    for (const x of [47, dx+46]) text(svg,x,top+gap*2+32,"⋯","label");
-    const legend = group(svg, 1, mobile ? 233 : 279);
-    box(legend, 0,-9,10,10,"#d2efea","#7ab5b0",3);
-    text(legend, 16,0,"Query · no loss","query","start");
-    box(legend, 116,-9,10,10,"#ffebbb","#d4ae65",3);
-    text(legend, 132,0,"Value · cross-entropy loss","value","start");
-    if (mobile) line(svg,"M0 256H350","#d5deeb");
-    return t => lanes.forEach(move => move(t));
+    const tail = mobile
+      ? "H327 Q338 471 338 460 V202 Q338 191 327 191 H300"
+      : "V367 Q894 384 877 384 H336 Q318 384 318 366 V298";
+    line(wires, mobile ? "M306 187l-6 4 6 4" : "M314 304l4 -6 4 6", blue, 1.5);
+    if (mobile) text(svg, 323, 181, "Append", "", "middle");
+    else text(svg, 610, 404, "Append the command to the cached prefix", "label");
+
+    // The final command closes the chunk. Only its predecessors feed another pass.
+    const feedback = group(svg);
+    box(feedback, mobile ? -10 : -15, -10, mobile ? 20 : 30, 20, "#dbe9ff", "#719bd7");
+    const returning = text(feedback, 0, 4, "", "token");
+    for (let i = 0; i < 4; i++) {
+      const x = mobile ? 6 + 83 * i : 733, y = mobile ? 412 : 72 + i * 77;
+      const w = mobile ? 70 : 143, h = mobile ? 46 : 52;
+      const slot = group(svg, x, y);
+      box(slot, 0, 0, w, h, "#f0f3f8", "#d3deec", 9);
+      const face = group(slot, 0, 0, "shadow");
+      box(face, 0, 0, w, h, "url(#vla-glass)", "#98b6df", 9);
+      text(slot, mobile ? 35 : 27, mobile ? 17 : 31, "c" + sub(i+1), "token");
+      const values = Array.from({length: 14}, (_, j) => {
+        const size = mobile ? 5 : 8;
+        const dx = (mobile ? 11 : 50) + (j % 7) * (size + (mobile ? 2 : 3));
+        const dy = (mobile ? 23 : 16) + (j < 7 ? 0 : size + 3);
+        box(slot, dx, dy, size, size, "#d5dfec", "none", 2);
+        const tile = box(slot, dx, dy, size, size, j < 7 ? blue : violet, "none", 2);
+        return {tile, x: x + dx + size/2, y: y + dy + size/2};
+      });
+      let append;
+      if (i < 3) {
+        line(wires, mobile ? `M${x+w} 435h13m-4 -3l4 3-4 3` : `M804 ${y+h}v25m-4 -5l4 5 4 -5`);
+        const bend = mobile
+          ? `M${x+35} 458 Q${x+35} 471 ${x+48} 471`
+          : `M876 ${y+26} Q894 ${y+26} 894 ${y+40}`;
+        const path = line(wires, bend + tail, blue, 1.4);
+        fade(path, 0);
+        fade(line(wires, bend + (i === 0 ? tail : ""), blue, 1.4), .35);
+        const length = path.getTotalLength();
+        append = t => {
+          const p = ease(progress(t, 1580, 1040));
+          fade(path, .42 * Math.sin(Math.PI * p));
+          if (p <= 0 || p >= 1) return;
+          const {x, y} = path.getPointAtLength(length * p);
+          returning.textContent = "c" + sub(i+1);
+          feedback.setAttribute("transform", `translate(${x} ${y})`);
+          fade(feedback, Math.min(1, p*10, (1-p)*10));
+        };
+      }
+      slots.push({values, face, append});
+    }
+    svg.append(feedback);
+    return {
+      slots,
+      draw(time) {
+        fade(feedback, 0);
+        slots.forEach(({values, face, append}, i) => {
+          const local = time - start - i * cycle;
+          fade(face, ease(progress(local, 1010, 500)));
+          values.forEach(({tile}) => fade(tile, ease(progress(local, 1380, 170))));
+          append?.(local);
+        });
+      }
+    };
   }
 
-  function inference(svg, mobile) {
-    const w = mobile ? 350 : 570, center = w/2;
-    const step = (w - (mobile ? 16 : 46))/14, tile = step - (mobile ? 1.5 : 4);
-    const cache = center-90, right = w-4, slot = mobile ? 75 : 109;
-    text(svg, 0, 28, "RL and deployment", "heading", "start");
-    text(svg, 0, 48, "Decode all 14 fields in parallel from one cached prefix", "", "start");
-    const wires = group(svg);
-    const prefix = group(svg, cache, 67, "shadow");
-    box(prefix, 0,0,180,31,"url(#vla-glass)","#a1bbdc",8);
-    text(prefix, 53,20,"Cached prefix","label");
-    const memory = Array.from({length:4},(_,i) => {
-      box(prefix,104+i*17,9,13,13,"#eef5ff","#bbcee7",3);
-      return box(prefix,104+i*17,9,13,13,"#edc16c","#d6ab5a",3);
-    });
-    const collect = group(svg,center,218);
-    box(collect,-67,-12,134,24,"#fff5de","#ddc48d");
-    text(collect,0,4,"Complete command","value");
-    const fields = ["x","y","z","rx","ry","rz","grip"];
-    const channels = Array.from({length:14},(_,i) => {
-      const x = center + (i-6.5)*step;
-      const port = center+(i-6.5)*9;
-      const incoming = signal(wires,`M${port} 98 C${port} 113 ${x} 108 ${x} 130`,teal);
-      const outgoing = signal(wires,`M${x} 178 C${x} 198 ${port} 192 ${port} 206`,gold);
-      const field = group(svg,x,130);
-      box(field,-tile/2,0,tile,22,"#e0f3ef","#92c7c3",5);
-      const name = (i<7?"L":"R")+fields[i%7];
-      const query = text(field,0,15,name,"query field");
-      if (mobile && name.length>4) {
-        query.setAttribute("textLength", tile-2);
-        query.setAttribute("lengthAdjust","spacingAndGlyphs");
+  function decoder(svg, wires, mobile, slots) {
+    const names = ["x", "y", "z", "rx", "ry", "rz", "grip"];
+    text(svg, mobile ? 1 : 482, mobile ? 255 : 26, "Parallel decoding", "heading", "start");
+    text(svg, mobile ? 329 : 482, mobile ? 255 : 45, "14 fields in one pass", "", mobile ? "end" : "start");
+    const tokens = group(svg);
+    const channels = Array.from({length: 14}, (_, i) => {
+      const color = i < 7 ? blue : violet;
+      const x = mobile ? 12.5 + i * 23.6 : 482;
+      const y = mobile ? 298 : 77 + i * 20.5 + (i < 7 ? 0 : 10);
+      const port = mobile ? 166 + (i - 6.5) * 3.6 : 216 + (i - 6.5) * 6;
+      const incoming = signal(wires, mobile
+        ? `M${port} 231 C${port} 276 ${x} 261 ${x} 298`
+        : `M403 ${port} C447 ${port} 438 ${y} 482 ${y}`, color);
+      const field = group(svg, x, y);
+      field.style.setProperty("--field-color", i < 7 ? "#305e9f" : "#66569b");
+      const label = (i < 7 ? "L" : "R") + names[i % 7];
+      const bg = i < 7 ? "#e4effe" : "#eeebfb";
+      box(field, mobile ? -11 : 0, mobile ? 0 : -9, mobile ? 22 : 67, mobile ? 22 : 18, bg, "none", 5);
+      const query = text(field, mobile ? 0 : 33, mobile ? 15 : 4, label, "field");
+      if (mobile && label.length > 4) {
+        query.setAttribute("textLength", 20);
+        query.setAttribute("lengthAdjust", "spacingAndGlyphs");
       }
-      const value = group(field);
-      box(value,-tile/2,26,tile,22,"#fff0c9","#dfc186",5);
-      text(value,0,41,"v"+sub(i+1),"token value");
-      return phase => {
-        incoming(progress(phase,0,420));
-        fade(value,.23+.77*ease(progress(phase,390,230)));
-        value.setAttribute("transform",`translate(0 ${-3*Math.sin(Math.PI*progress(phase,400,350))})`);
-        outgoing(progress(phase,620,390));
-      };
+      const value = group(field, mobile ? 0 : 108, mobile ? 337-y : 0);
+      if (!mobile) line(field, "M67 0H80");
+      box(value, mobile ? -11 : -28, mobile ? -12 : -9, mobile ? 22 : 56, mobile ? 24 : 18, bg, color, 5);
+      text(value, 0, 4, "v" + sub(i+1), "token");
+      const dot = box(tokens, -3.5, -3.5, 7, 7, color, "none", 2);
+      return {incoming, value, dot, x: mobile ? x : x+136, y: mobile ? 350 : y};
     });
-    const returnPath = signal(wires, `M${right-14} 288 H${right-9} Q${right} 288 ${right} 278 V92 Q${right} 82 ${right-10} 82 H${center+90}`);
-    line(wires,`M${center+96} 78 l-6 4 6 4`,blue,1.5);
-    text(svg, center+98, 74, "Append", "", "start");
-    const slots = memory.map((cell,i) => {
-      const x = center + (i-1.5)*slot;
-      const append = signal(wires, `M${x} 280 Q${x} 288 ${x+9} 288 H${right-14}`,blue,i===0);
-      if (i) line(wires, `M${x} 280 Q${x} 288 ${x+9} 288`, "#b3c6dd");
-      const send = signal(wires, `M${center} 230 C${center} 242 ${x} 236 ${x} 248`,gold);
-      const command = group(svg,x,264);
-      const width = slot*.84;
-      box(command,-width/2,-16,width,32,"#eef2f6","#c6d3e2",7);
-      const active = group(command);
-      box(active,-width/2,-16,width,32,"#fff1cf","#dbb469",7);
-      for(let j=0;j<14;j++) {
-        const size = mobile ? 3.2 : 4.6;
-        box(active, -1+(j%7)*(size+1.5), j<7?-size-1:1,size,size,"#c89438","none",1);
-      }
-      text(command,-width/4,5,"c"+sub(i+1),"token value");
-      if(i<3) line(wires,`M${x+width/2} 264 h${slot-width} m-4 -3 l4 3 -4 3`, "#a7bace");
-      return t => {
-        const phase = t-start-i*cycle;
-        const p = ease(progress(phase,1080,230));
-        send(progress(phase,960,300));
-        append(progress(phase,1290,230));
-        fade(active,p);
-        fade(cell,ease(progress(phase,1670,220)));
-        command.setAttribute("transform",`translate(${x} ${264-4*Math.sin(Math.PI*p)})`);
-      };
+    // All fields move on the same clock. Each pass changes only the destination command.
+    svg.append(tokens);
+    const routes = slots.map(({values}) => {
+      const bundle = group(wires);
+      const paths = channels.map(({x, y}, i) => {
+        const to = values[i];
+        const d = mobile
+          ? `M${x} ${y} C${x} 383 ${to.x} 380 ${to.x} 412`
+          : `M${x} ${y} C681 ${y} 675 ${to.y} 733 ${to.y + (i%7 - 3)*1.8}`;
+        const path = line(bundle, d, i < 7 ? blue : violet);
+        return {path, length: path.getTotalLength()};
+      });
+      return {bundle, paths};
     });
-    text(svg,center,310,"Four commands per action chunk · 20 Hz control","label");
-    return t => {
-      const phase = t < start ? -1 : Math.min(t-start,4*cycle-1)%cycle;
-      channels.forEach(move => move(phase));
-      fade(collect,.42+.58*ease(progress(phase,820,220)));
-      slots.forEach(move => move(t));
-      returnPath(progress(phase,1520,360));
+    return (phase, index) => {
+      const p = ease(progress(phase, 810, 710));
+      const strength = .2 + .8 * ease(progress(phase, 380, 320));
+      const blend = ease(progress(phase, 0, 380));
+      routes.forEach(({bundle}, k) => {
+        const intensity = k === index ? (index ? blend : 1) : k === index - 1 ? 1 - blend : 0;
+        fade(bundle, .016 + .304 * intensity);
+      });
+      channels.forEach(({incoming, value, dot}, i) => {
+        incoming(progress(phase, 0, 490));
+        fade(value, strength);
+        fade(dot, Math.min(1, p*7, (1-p)*10));
+        if (p <= 0 || p >= 1) return;
+        const {path, length} = routes[index].paths[i];
+        const point = path.getPointAtLength(length * Math.min(1, p/.78));
+        const to = slots[index].values[i];
+        const land = progress(p, .78, .22);
+        const x = point.x + (to.x - point.x) * land;
+        const y = point.y + (to.y - point.y) * land;
+        dot.setAttribute("transform", `translate(${x} ${y})`);
+      });
     };
   }
 
   function layout() {
     const mobile = narrow.matches;
-    const stages = [context, training, inference].map((draw,i) => {
-      const svg = board.querySelectorAll("svg")[i];
-      svg.replaceChildren();
-      svg.setAttribute("viewBox","0 0 " + (mobile ? ["350 217","350 260","350 324"] : ["912 135","300 320","570 320"])[i]);
-      return stage(draw(svg,mobile), [2250,start,duration][i]);
-    });
-    render = () => stages.forEach(draw => draw(reduced.matches ? duration : elapsed));
+    const svg = board.querySelector(".vla-flow");
+    svg.replaceChildren();
+    svg.setAttribute("viewBox", mobile ? "0 0 350 516" : "0 0 912 416");
+    const wires = group(svg);
+    const drawInput = inputs(svg, wires, mobile);
+    const drawPolicy = policy(svg, mobile);
+    const output = outputs(svg, wires, mobile);
+    const decode = decoder(svg, wires, mobile, output.slots);
+    let previous;
+    render = () => {
+      const time = reduced.matches ? duration : elapsed;
+      const index = Math.min(3, Math.max(0, Math.floor((time - start) / cycle)));
+      const phase = time - start - index * cycle;
+      if (previous === undefined || time < start || previous < start) drawInput(time);
+      drawPolicy(time, phase);
+      decode(phase, index);
+      output.draw(time);
+      previous = time;
+    };
     render();
   }
 
