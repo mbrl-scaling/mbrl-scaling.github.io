@@ -20,7 +20,7 @@
   <script src="world-model.js?v=3" defer></script>
   <script src="vla.js?v=3" defer></script>
   <script src="ppo.js?v=6" defer></script>
-  <script src="agent.js?v=4" defer></script>
+  <script src="agent.js?v=5" defer></script>
   <title>Scaling Reinforcement Learning in World Models | Project Page</title>
 </head>
 <body>
@@ -344,7 +344,7 @@
           <p class="eyebrow" aria-hidden="true">Method</p>
           <h3 id="ppo-method-heading">Policy Optimization in World Model</h3>
           <h4 class="policy-subheading" id="vla-heading">Autoregressive VLA inference</h4>
-          <p class="editorial-prose">Given a task instruction and a history of camera images and actions, our vision-language-action (VLA) policy generates four commands in sequence. For each command, it decodes all 14 pose and gripper fields for both arms in parallel from a shared cached prefix. It then appends the command to that prefix before predicting the next. This supports 20 Hz robot control.</p>
+          <p class="editorial-prose">To preserve the pretrained VLM’s general capabilities, our vision-language-action (VLA) policy <strong>uses the VLM’s native language-model head to predict action tokens</strong> without adding a separate action head. Given a task instruction and a history of images and actions, the policy generates four commands in sequence. It decodes all 14 pose and gripper fields for both arms in parallel, then appends the completed command to the cached prefix before predicting the next. This supports 20 Hz robot control.</p>
         </div>
         <figure class="vla-story" data-vla-story aria-labelledby="vla-heading">
           <div class="vla-board method-media-stage">
@@ -553,7 +553,7 @@
         <p class="eyebrow" aria-hidden="true">Experiments</p>
         <h3 id="demos-heading">Policy behavior across training scales</h3>
       </div>
-      <p class="editorial-prose">The 1,024-task RL policy outperforms the SFT baseline on 16 of 17 skills. To assess instruction following, we use a VLM to inspect failed real-robot trajectories. The rates of wrong-object, wrong-hand, and wrong-contact-region errors all decrease after RL.</p>
+      <p class="editorial-prose">As we expand the RL training task pool, the robot completes tasks faster and more reliably across a range of skills. Compared with the SFT baseline, the 1,024-task policy improves success rates on 16 of 17 skills and reduces mean completion time for successful trials across all 17.</p>
       <div class="policy-board">
         <div class="policy-gallery">
           <article class="policy-case" aria-labelledby="compare-handover">

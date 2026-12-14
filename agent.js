@@ -16,6 +16,26 @@ const agentOutcome = agentPlayer.querySelector("[data-agent-outcome]");
 let agentTrial = agentTrials[0];
 let agentCue;
 let agentChapter;
+let agentInView = false;
+let agentPausedByUser = false;
+
+function agentIsFullscreen() {
+  return policyHDSession?.video === agentVideo;
+}
+
+function agentAutoplayAllowed() {
+  return !agentPausedByUser && !reducedMotion.matches && !navigator.connection?.saveData;
+}
+
+function syncAgentVisibility() {
+  if (agentIsFullscreen()) return;
+  if (!agentInView || document.hidden) {
+    agentVideo.pause();
+  } else if (agentAutoplayAllowed() && agentVideo.paused) {
+    if (agentVideo.ended) advanceAgentTrial();
+    else playPreviewVideo(agentVideo);
+  }
+}
 
 function agentClock(seconds) {
   const elapsed = Math.floor(seconds);
@@ -23,8 +43,9 @@ function agentClock(seconds) {
 }
 
 function updateAgentReplay() {
-  const time = agentVideo.currentTime;
-  const duration = agentVideo.duration;
+  const video = agentIsFullscreen() ? policyHDVideo : agentVideo;
+  const time = video.currentTime;
+  const duration = video.duration;
   agentPosition.textContent = agentClock(time);
   agentScrubber.value = time;
   agentScrubber.style.setProperty("--played", `${duration ? time / duration * 100 : 0}%`);
@@ -64,7 +85,13 @@ function renderAgentChapters() {
   }));
 }
 
+function advanceAgentTrial() {
+  if (!agentAutoplayAllowed() || document.hidden || (!agentInView && !agentIsFullscreen())) return;
+  selectAgentTrial((agentTrials.indexOf(agentTrial) + 1) % agentTrials.length);
+}
+
 function selectAgentTrial(index) {
+  agentPausedByUser = false;
   if (agentTrial === agentTrials[index]) {
     playPreviewVideo(agentVideo);
     return;
@@ -81,17 +108,29 @@ function selectAgentTrial(index) {
   agentOutcome.dataset.tone = agentTrial.tone;
   agentScrubber.disabled = true;
   renderAgentChapters();
+  if (agentIsFullscreen()) {
+    // Keep the same fullscreen player and return to the matching preview on close.
+    policyHDSession.time = 0;
+    policyHDSession.playing = true;
+    policyHDVideo.poster = agentTrial.poster;
+    policyHDVideo.setAttribute("aria-label", agentVideo.getAttribute("aria-label"));
+    policyHDVideo.src = agentTrial.full;
+    policyHDVideo.play().catch(() => {});
+  } else {
+    playPreviewVideo(agentVideo);
+  }
   updateAgentReplay();
-  playPreviewVideo(agentVideo);
 }
 
 function toggleAgentPlayback() {
-  if (agentVideo.paused) playPreviewVideo(agentVideo);
-  else agentVideo.pause();
+  agentPausedByUser = !agentVideo.paused;
+  if (agentPausedByUser) agentVideo.pause();
+  else playPreviewVideo(agentVideo);
 }
 
 agentTabs.forEach((button, index) => button.addEventListener("click", () => selectAgentTrial(index)));
 agentPlay.addEventListener("click", () => {
+  agentPausedByUser = false;
   agentVideo.currentTime = 0;
   updateAgentReplay();
   playPreviewVideo(agentVideo);
@@ -101,6 +140,7 @@ agentScrubber.addEventListener("input", () => { agentVideo.currentTime = Number(
 agentChapters.addEventListener("click", event => {
   const button = event.target.closest("button[data-time]");
   if (!button) return;
+  agentPausedByUser = false;
   agentVideo.currentTime = Number(button.dataset.time);
   playPreviewVideo(agentVideo);
 });
@@ -111,9 +151,27 @@ agentVideo.addEventListener("loadedmetadata", () => {
 });
 ["timeupdate", "seeking", "play", "pause", "ended"].forEach(event => agentVideo.addEventListener(event, updateAgentReplay));
 
+agentVideo.addEventListener("ended", () => {
+  if (!agentIsFullscreen()) advanceAgentTrial();
+});
+
 if (policyHD.showModal) {
+  policyHDVideo.addEventListener("timeupdate", () => {
+    if (agentIsFullscreen()) updateAgentReplay();
+  });
+  policyHDVideo.addEventListener("ended", () => {
+    if (agentIsFullscreen()) advanceAgentTrial();
+  });
   agentFullscreen.hidden = false;
-  agentFullscreen.addEventListener("click", () => openFullscreenVideo(agentVideo));
+  agentFullscreen.addEventListener("click", () => {
+    openFullscreenVideo(agentVideo);
+    if (!agentIsFullscreen()) return;
+    policyHD.addEventListener("close", () => {
+      // The shared player's close handler has restored this trial's preview.
+      agentPausedByUser = agentVideo.paused && !agentVideo.ended;
+      updateAgentReplay();
+    }, { once: true });
+  });
 } else {
   agentTransport.setAttribute("data-no-fullscreen", "");
 }
@@ -130,6 +188,11 @@ const agentPosterObserver = new IntersectionObserver(([entry]) => {
   }
 }, {rootMargin: "360px 0px"});
 agentPosterObserver.observe(agentVideo);
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) agentVideo.pause();
-}).observe(agentVideo);
+new IntersectionObserver(entries => {
+  const entry = entries.at(-1);
+  // Start when the demonstration is visible, and tolerate small scrolls during playback.
+  if (entry.intersectionRatio >= .4) agentInView = true;
+  else if (!entry.isIntersecting || !entry.intersectionRatio) agentInView = false;
+  syncAgentVisibility();
+}, { threshold: [0, .4] }).observe(agentVideo);
+document.addEventListener("visibilitychange", syncAgentVisibility);
