@@ -147,21 +147,28 @@ function mountScalingChart(canvasId, stillId, chart) {
     draw();
     canvas.dataset.animation = "complete";
   });
-  const firstReveal = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
+  const firstReveal = new IntersectionObserver(entries => {
+    // Opening a section link can queue both the initial and scrolled positions.
+    if (entries.at(-1).intersectionRatio < .55) return;
     firstReveal.disconnect();
     animate();
   }, { threshold: .55 });
   firstReveal.observe(canvas);
 }
 
-mountScalingChart("scaling-curve", "scaling-still", {
+const successChart = {
   points: scalingPoints.map(point => ({ ...point, value: point.success })),
   axisLabel: "Success rate",
   min: 30, max: 80, tick: 10,
   tickLabel: value => `${value}%`,
   pointLabel: value => `${value.toFixed(2)}%`
+};
+
+mountScalingChart("overview-curve", "overview-still", {
+  ...successChart,
+  axisLabel: "Success rate on 228 unseen real-robot tasks"
 });
+mountScalingChart("scaling-curve", "scaling-still", successChart);
 
 mountScalingChart("execution-time-curve", "execution-time-still", {
   points: scalingPoints.map(({ label, color, seconds }) => ({ label, color, value: seconds })),

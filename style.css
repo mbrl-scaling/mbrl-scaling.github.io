@@ -237,7 +237,7 @@ figure, h1, h2, h3, p { margin: 0; }
 .section-divider, .method-chapter + .method-chapter, .chart + .chart { border-block-start: 1px solid var(--line); }
 .section-heading { margin-bottom: 20px; }
 .scaling-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 23px; margin-bottom: 25px; }
-.section-heading h3, .method-chapter-heading > h3 { font-family: var(--editorial-font); font-size: 1.75rem; line-height: 1.3; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
+.section-heading h3, .method-chapter-heading > h3, .overview-how { font-family: var(--editorial-font); font-size: 1.75rem; line-height: 1.3; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
 .eyebrow + h3 { margin-top: 8px; }
 .editorial-prose {
   color: var(--muted);
@@ -256,9 +256,19 @@ figure, h1, h2, h3, p { margin: 0; }
   padding-bottom: clamp(24px, 3.2vw, 46px);
   scroll-margin-top: max(0px, calc(var(--header-height) + 24px - var(--section-padding)));
 }
-.overview-contributions { display: grid; gap: clamp(24px, 3vw, 36px); margin: clamp(28px, 3vw, 36px) 0 0; padding: 0; list-style-position: inside; }
+.overview-lead { text-align: center; }
+.overview-answer { margin-top: 16px; color: var(--accent); font: 600 clamp(2rem, 3vw, 2.5rem)/1.1 var(--editorial-font); letter-spacing: -.03em; }
+.overview-chart {
+  --chart-scale: 1;
+  --chart-base-height: clamp(230px, 25vw, 314px);
+  --chart-width: 100%;
+  max-width: 700px;
+  margin: 0 auto clamp(36px, 4vw, 56px);
+}
+.overview-chart figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.overview-contributions { display: grid; gap: clamp(24px, 3vw, 36px); margin: 24px 0 0; padding: 0; list-style-position: inside; }
 .overview-contributions li::marker { color: var(--accent); font-family: var(--editorial-font); font-weight: 500; }
-.overview-contributions h3 { display: inline; padding-inline-start: .2em; font-family: var(--editorial-font); font-size: 1.3rem; font-weight: 500; line-height: 1.3; letter-spacing: -.014em; }
+.overview-contributions h4 { display: inline; margin: 0; padding-inline-start: .2em; font-family: var(--editorial-font); font-size: 1.3rem; font-weight: 500; line-height: 1.3; letter-spacing: -.014em; }
 .overview-contributions a:hover { color: var(--accent); }
 .overview-contributions .editorial-prose { margin-top: 12px; }
 
@@ -367,7 +377,7 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 .chart + .chart { padding-block-start: var(--chart-gap); }
 .chart-heading h4 { margin: 0; font-family: var(--editorial-font); font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
 .chart-intro { margin: 10px 0; }
-.chart canvas, .chart img, .chart-controls { width: calc(min(100%, 560px) * var(--chart-scale)); margin-inline: auto; }
+.chart canvas, .chart img, .chart-controls { width: calc(min(100%, var(--chart-width, 560px)) * var(--chart-scale)); margin-inline: auto; }
 .chart canvas { display: block; height: calc(var(--chart-base-height) * var(--chart-scale)); margin-top: 6px; }
 .chart img { height: auto; mix-blend-mode: multiply; }
 .chart-note { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 5px 0 11px; }
@@ -482,7 +492,6 @@ dialog img { max-width: 100%; margin-inline: auto; }
 }
 @media (max-width: 830px) {
   :root { --shell: calc(100% - 56px); }
-  .overview-title-break { display: none; }
   .hero h1 { font-size: clamp(33px, 5.25vw, 46px); }
   .scaling-heading { grid-template-columns: 1fr; gap: 10px; }
   .agent-console { grid-template-columns: 1fr; }
@@ -502,6 +511,7 @@ dialog img { max-width: 100%; margin-inline: auto; }
   .button { padding-inline: 9px; font-size: 11px; min-height: 38px; }
   .section { --section-padding: 44px; }
   .research-overview { padding-bottom: 20px; }
+  .overview-lead h3, .overview-how { font-size: clamp(1.375rem, 6.25vw, 1.625rem); }
   .results-grid { --chart-scale: .94; --chart-base-height: 239px; }
   .policy-gallery { grid-template-columns: minmax(0, 1fr); gap: 11px; }
   .policy-gallery { row-gap: 16px; }

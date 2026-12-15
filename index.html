@@ -9,13 +9,13 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="stylesheet" href="style.css?v=36">
   <link rel="stylesheet" href="environment.css?v=11">
   <link rel="stylesheet" href="world-model.css?v=5">
   <link rel="stylesheet" href="vla.css?v=2">
   <link rel="stylesheet" href="ppo.css?v=8">
   <script src="app.js?v=13" defer></script>
-  <script src="scaling.js?v=5" defer></script>
+  <script src="scaling.js?v=6" defer></script>
   <script src="environment.js?v=13" defer></script>
   <script src="world-model.js?v=3" defer></script>
   <script src="vla.js?v=3" defer></script>
@@ -75,22 +75,31 @@
     </section>
 
     <section class="shell paper-column section research-overview" id="overview" aria-labelledby="overview-heading">
-      <div class="section-heading">
+      <div class="section-heading overview-lead">
         <h2 class="eyebrow" id="overview-heading">Overview</h2>
-        <h3 id="overview-question">Does scaling reinforcement learning in a world model improve robot policy<br class="overview-title-break"> generalization to unseen real-world tasks?</h3>
+        <h3 id="overview-question">Does scaling reinforcement learning in a world model improve robot policy generalization to unseen real-world tasks?</h3>
+        <p class="overview-answer">Yes!</p>
       </div>
-      <p class="editorial-prose">Collecting diverse experience on real robots is slow and costly. Each trial occupies a robot, and resetting the scene often requires human help. A world model predicts what the robot would see after each action, allowing the policy to practice without physical hardware. Prior work focused on small task sets. We scale reinforcement learning (RL) from 16 to 1,024 tasks and test the policy on unseen real-world tasks.</p>
+      <figure class="chart overview-chart">
+        <canvas id="overview-curve" role="img" aria-label="Success on 228 unseen real-robot tasks rises from 41.58% before RL to 48.60%, 58.33%, 66.23% and 70.70% after RL on 16, 64, 256 and 1,024 tasks." hidden></canvas>
+        <img id="overview-still" src="assets/scaling-curve.png?v=3" alt="Success on 228 unseen real-robot tasks rises from 41.58% before RL to 70.70% after RL on 1,024 tasks." width="1584" height="720" loading="lazy">
+        <figcaption>
+          <span><i aria-hidden="true"></i> 95% task-bootstrap confidence interval</span>
+          <button type="button" class="chart-replay" aria-label="Replay overview scaling animation" hidden>Replay <span aria-hidden="true">↻</span></button>
+        </figcaption>
+      </figure>
+      <h3 class="overview-how">How we made it happen</h3>
       <ol class="overview-contributions" aria-label="Three contributions">
         <li>
-          <h3><a href="#world-model">Scalable model-based RL system</a></h3>
+          <h4><a href="#world-model">Scalable model-based RL system</a></h4>
           <p class="editorial-prose">We fine-tune Omni to predict the robot’s next head and wrist camera views from recent observations and actions. We train an autoregressive vision-language-action (VLA) policy in this world model using PPO, with rewards from a vision-language model that scores each rollout against the task’s completion criteria.</p>
         </li>
         <li>
-          <h3><a href="#environment-construction">Agent-driven task construction</a></h3>
+          <h4><a href="#environment-construction">Agent-driven task construction</a></h4>
           <p class="editorial-prose">A multimodal agent selects frames from robot videos, writes task instructions and success criteria, and edits the images to create new scenes. A second agent reviews each scene and its world-model rollouts. Together, they build a training pool of 1,024 tasks and 16,384 initial scenes.</p>
         </li>
         <li>
-          <h3><a href="#results">Real-world scaling and long-horizon capabilities</a></h3>
+          <h4><a href="#results">Real-world scaling and long-horizon capabilities</a></h4>
           <p class="editorial-prose">Across 228 unseen real-robot tasks, success rises from 41.58% before RL to 70.70% after training on 1,024 tasks. Mean completion time for successful trials falls by 40.5%. The improved policy also gives embodied agents a more reliable controller for executing long sequences of instructions.</p>
         </li>
       </ol>
