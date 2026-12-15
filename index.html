@@ -9,7 +9,7 @@
   <meta property="og:description" content="World-model reinforcement learning at scale, evaluated on 228 unseen real-robot tasks.">
   <meta property="og:image" content="https://mbrl-scaling.github.io/assets/hero-rollouts-36.webp?v=3">
   <link rel="icon" href="assets/seed-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
   <link rel="stylesheet" href="environment.css?v=11">
   <link rel="stylesheet" href="world-model.css?v=5">
   <link rel="stylesheet" href="vla.css?v=2">
@@ -92,7 +92,7 @@
       <ol class="overview-contributions" aria-label="Three contributions">
         <li>
           <h4><a href="#world-model">Scalable model-based RL system</a></h4>
-          <p class="editorial-prose">We fine-tune Omni to predict the robot’s next head and wrist camera views from recent observations and actions. We train an autoregressive vision-language-action (VLA) policy in this world model using PPO, with rewards from a vision-language model that scores each rollout against the task’s completion criteria.</p>
+          <p class="editorial-prose">We fine-tune a unified multimodal model, <a href="https://arxiv.org/abs/2604.21921" target="_blank" rel="noopener noreferrer">Omni</a>, to simulate complex robot–object interactions across a wide range of novel scenes. Our autoregressive vision-language-action (VLA) policy can then learn by trial and error inside the world model, letting us scale PPO training to 1,024 tasks without running each rollout on a physical robot.</p>
         </li>
         <li>
           <h4><a href="#environment-construction">Agent-driven task construction</a></h4>
