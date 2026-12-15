@@ -273,6 +273,8 @@ figure, h1, h2, h3, p { margin: 0; }
 .overview-contributions .editorial-prose { margin-top: 12px; }
 .editorial-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
 .editorial-prose a:hover { text-decoration-thickness: 2px; }
+.omni-link { white-space: nowrap; }
+.omni-link img { display: inline-block; width: 1.25em; height: 1.25em; margin-inline-end: .22em; vertical-align: -.25em; }
 
 .method-media-stage { position: relative; }
 .method-preview { position: absolute; z-index: 5; inset: 0; background: var(--paper); pointer-events: none; }
