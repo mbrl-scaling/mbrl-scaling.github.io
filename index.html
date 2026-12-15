@@ -79,22 +79,19 @@
         <h2 class="eyebrow" id="overview-heading">Overview</h2>
         <h3 id="overview-question">Does scaling reinforcement learning in a world model improve robot policy<br class="overview-title-break"> generalization to unseen real-world tasks?</h3>
       </div>
-      <div class="editorial-prose">
-        <p>Collecting diverse reinforcement learning (RL) experience on physical robots is slow and expensive. Each rollout occupies hardware, exploratory actions carry safety risks, and scene resets often require human intervention. Physics-based simulators support fast, parallel interaction. Visual and physical discrepancies make sim-to-real transfer difficult.</p>
-        <p>World models predict future visual observations in response to robot actions, enabling closed-loop rollouts by alternating policy actions with predicted observations. Prior work on world-model-based RL has focused on small task sets. We investigate larger training pools using a world model that simulates novel manipulations and an automated pipeline to build diverse, verifiable environments.</p>
-      </div>
+      <p class="editorial-prose">Collecting experience on real robots is slow and costly. We scale reinforcement learning (RL) from 16 to 1,024 tasks in a world model that predicts what the robot sees after each action.</p>
       <ol class="overview-contributions" aria-label="Three contributions">
         <li>
           <h3><a href="#world-model">Scalable model-based RL system</a></h3>
-          <p class="editorial-prose">We fine-tune Omni on egocentric human video, UMI recordings, and real-robot trajectories to jointly predict multi-view observations from visual histories and robot actions. In this world model, we train an autoregressive vision-language-action (VLA) policy that decodes action chunks from a long, interleaved observation–action history. A separate vision-language model (VLM) scores each rollout against the task’s completion criteria, providing rewards for proximal policy optimization (PPO).</p>
+          <p class="editorial-prose">We train an autoregressive VLA policy in Omni with PPO, using a vision-language model to score each rollout.</p>
         </li>
         <li>
           <h3><a href="#environment-construction">Agent-driven task construction</a></h3>
-          <p class="editorial-prose">We develop an automated pipeline driven by multimodal agents. An agent grounds manipulation tasks in recorded robot videos, expands initial-scene diversity through image editing and head-to-wrist synthesis, and checks scene validity and world-model rollouts before admitting candidates into the training pool.</p>
+          <p class="editorial-prose">A multimodal agent defines tasks from robot videos, generates diverse initial scenes, and verifies them.</p>
         </li>
         <li>
           <h3><a href="#results">Real-world scaling and long-horizon capabilities</a></h3>
-          <p class="editorial-prose">We scale the training pool from 16 to 64, 256, and 1,024 tasks, with up to 16,384 initial scenes. We evaluate every policy on 228 unseen real-robot tasks spanning objects, layouts, backgrounds, and grasp-then-manipulate compositions. Success rises from 41.58% before RL to 70.70% at 1,024 tasks. RL also reduces instruction-following errors and cuts mean successful completion time by 40.5%, making the VLA a more reliable low-level controller for hierarchical embodied agents on long-horizon tasks.</p>
+          <p class="editorial-prose">RL raises success from 41.58% to 70.70% on 228 unseen real-robot tasks and improves long-horizon control.</p>
         </li>
       </ol>
     </section>
