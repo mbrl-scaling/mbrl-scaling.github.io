@@ -273,8 +273,19 @@ figure, h1, h2, h3, p { margin: 0; }
 .overview-contributions .editorial-prose { margin-top: 12px; }
 .editorial-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
 .editorial-prose a:hover { text-decoration-thickness: 2px; }
-.omni-link { white-space: nowrap; }
-.omni-link img { display: inline-block; width: 1.25em; height: 1.25em; margin-inline-end: .22em; vertical-align: -.25em; }
+.editorial-prose .omni-link { display: inline-block; white-space: nowrap; color: #bd7610; font-weight: 600; }
+/* Keep the O in copied text and the accessible link name. */
+.omni-link span {
+  display: inline-block;
+  width: 1.06em;
+  line-height: 1.06;
+  vertical-align: .11em;
+  color: transparent;
+  background: url("assets/omni-mark.webp") center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .omni-link span { color: LinkText; width: auto; vertical-align: baseline; background: none; }
+}
 
 .method-media-stage { position: relative; }
 .method-preview { position: absolute; z-index: 5; inset: 0; background: var(--paper); pointer-events: none; }
