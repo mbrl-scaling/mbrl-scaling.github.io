@@ -508,3 +508,24 @@ dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener("close", () => figureTrigger?.focus());
+
+const citationCopy = document.querySelector(".citation-copy");
+const bibtex = document.getElementById("bibtex");
+if (citationCopy && bibtex && navigator.clipboard?.writeText) {
+  const label = citationCopy.querySelector("span");
+  const defaultLabel = label.textContent;
+  let resetLabel;
+  citationCopy.hidden = false;
+  citationCopy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(bibtex.textContent);
+      label.textContent = "Copied!";
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(bibtex);
+      label.textContent = "Selected · Copy manually";
+    }
+    clearTimeout(resetLabel);
+    resetLabel = setTimeout(() => { label.textContent = defaultLabel; }, 2400);
+  });
+}

@@ -230,7 +230,6 @@ figure, h1, h2, h3, p { margin: 0; }
 .button:where(a):hover { background: #ffffff24; }
 .primary { background: var(--accent); color: white; border-color: var(--accent); }
 .primary:hover { background: #224695; border-color: #224695; }
-.paper-status { color: #e9edf5; border-color: #fff6; }
 .hero :focus-visible, .site-header[data-on-hero] :focus-visible { outline-color: #bfd3ff; }
 
 .section { --section-padding: clamp(55px, 6.2vw, 91px); padding-block: var(--section-padding); }
@@ -493,6 +492,31 @@ html:has(.policy-hd-dialog[open]) { overflow: hidden; }
 
 .dialog-head button { border: 1px solid var(--line); background: var(--white); color: var(--ink); padding: 4px 9px; border-radius: 4px; font-size: 12px; }
 .dialog-head button:hover { background: var(--wash); }
+.citation .section-heading { display: grid; grid-template-columns: 1fr auto; align-items: end; }
+.citation .eyebrow { grid-column: 1 / -1; }
+.citation-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.citation-copy:hover { text-decoration: underline; text-underline-offset: 4px; }
+.citation pre {
+  margin: 0;
+  padding-inline-start: clamp(12px, 2vw, 22px);
+  border-inline-start: 2px solid var(--line);
+  color: var(--muted);
+  font: clamp(12px, 1.1vw, 14px)/1.75 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.citation code { font: inherit; }
 .footer { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; }
 .footer a:hover { text-decoration: underline; }
 
